@@ -30,7 +30,7 @@
             android:name=".MainTileService"
             android:exported="true"
             android:icon="@drawable/ic_circle_arrows"
-            android:label="@string/switch_"
+            android:label="@string/grayscale"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
 
             <intent-filter>

@@ -25,16 +25,21 @@ class AlertReceiver : BroadcastReceiver() {
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onReceive(context: Context, intent: Intent) {
+        val pendingResult = goAsync()
+
         coroutineScope.launch {
-            if (deviceSettingsRepository.isGrayscaleEnabled()) return@launch
-            if (!settingsRepository.grayForceEnabledFlow().first()) return@launch
+            try {
+                if (deviceSettingsRepository.isGrayscaleEnabled()) return@launch
+                if (!settingsRepository.grayForceEnabledFlow().first()) return@launch
 
                 switchGrayscale(
-                    context,
-                    coroutineScope,
-                    settingsRepository,
-                    deviceSettingsRepository
+                    context = context,
+                    settingsRepository = settingsRepository,
+                    deviceSettingsRepository = deviceSettingsRepository,
                 )
+            } finally {
+                pendingResult.finish()
+            }
         }
     }
 }

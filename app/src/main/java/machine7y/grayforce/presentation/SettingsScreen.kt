@@ -310,12 +310,13 @@ private fun Settings(
 
         IconButton(
             onClick = {
-                switchGrayscale(
-                    context = context,
-                    coroutineScope = coroutineScope,
-                    settingsRepository = settingsRepository,
-                    deviceSettingsRepository = deviceSettingsRepository,
-                )
+                coroutineScope.launch {
+                    switchGrayscale(
+                        context = context,
+                        settingsRepository = settingsRepository,
+                        deviceSettingsRepository = deviceSettingsRepository,
+                    )
+                }
             },
             modifier = Modifier
                 .background(

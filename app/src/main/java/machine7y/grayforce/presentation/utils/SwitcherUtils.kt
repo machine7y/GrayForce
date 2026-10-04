@@ -6,10 +6,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.service.quicksettings.TileService
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import machine7y.grayforce.AlertReceiver
 import machine7y.grayforce.MainTileService
 import machine7y.grayforce.data.DeviceSettingsRepository
@@ -18,25 +16,22 @@ import machine7y.grayforce.data.SettingsRepository
 private const val MILLIS_IN_ONE_SECOND = 1000
 private const val ALERT_REQUEST_CODE = 1
 
-fun switchGrayscale(
+suspend fun switchGrayscale(
     context: Context,
-    coroutineScope: CoroutineScope,
     settingsRepository: SettingsRepository,
     deviceSettingsRepository: DeviceSettingsRepository,
     shouldUpdateMainTileService: Boolean = true,
 ) {
-    coroutineScope.launch {
-        beforeSwitchLaunchAlarmIfNeeded(
-            context = context,
-            settingsRepository = settingsRepository,
-            deviceSettingsRepository = deviceSettingsRepository,
-        )
-        deviceSettingsRepository.switch()
+    beforeSwitchLaunchAlarmIfNeeded(
+        context = context,
+        settingsRepository = settingsRepository,
+        deviceSettingsRepository = deviceSettingsRepository,
+    )
+    deviceSettingsRepository.switch()
 
-        if (shouldUpdateMainTileService) {
-            delay(100)
-            TileService.requestListeningState(context, ComponentName(context, MainTileService::class.java))
-        }
+    if (shouldUpdateMainTileService) {
+        delay(100)
+        TileService.requestListeningState(context, ComponentName(context, MainTileService::class.java))
     }
 }
 

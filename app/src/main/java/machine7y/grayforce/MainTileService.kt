@@ -6,6 +6,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import machine7y.grayforce.data.DeviceSettingsRepository
 import machine7y.grayforce.data.SettingsRepository
 import machine7y.grayforce.presentation.utils.switchGrayscale
@@ -36,13 +37,14 @@ class MainTileService : TileService() {
             return
         }
 
-        switchGrayscale(
-            context = this,
-            coroutineScope = coroutineScope,
-            settingsRepository = settingsRepository,
-            deviceSettingsRepository = deviceSettingsRepository,
-            shouldUpdateMainTileService = false,
-        )
+        coroutineScope.launch {
+            switchGrayscale(
+                context = this@MainTileService,
+                settingsRepository = settingsRepository,
+                deviceSettingsRepository = deviceSettingsRepository,
+                shouldUpdateMainTileService = false,
+            )
+        }
         forceUpdateTile()
     }
 
