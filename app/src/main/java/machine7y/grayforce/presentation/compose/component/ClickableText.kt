@@ -1,4 +1,4 @@
-package machine7y.grayforce.presentation.components
+package machine7y.grayforce.presentation.compose.component
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme

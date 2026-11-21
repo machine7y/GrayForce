@@ -1,4 +1,4 @@
-package machine7y.grayforce.presentation.modifier
+package machine7y.grayforce.presentation.compose.modifier
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind

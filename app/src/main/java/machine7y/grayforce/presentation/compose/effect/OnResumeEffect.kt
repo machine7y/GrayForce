@@ -1,4 +1,4 @@
-package machine7y.grayforce.presentation.lifecycle
+package machine7y.grayforce.presentation.compose.effect
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

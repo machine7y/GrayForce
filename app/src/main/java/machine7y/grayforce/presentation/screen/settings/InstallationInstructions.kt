@@ -1,4 +1,4 @@
-package machine7y.grayforce.presentation
+package machine7y.grayforce.presentation.screen.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import machine7y.grayforce.R
-import machine7y.grayforce.presentation.components.ClickableText
+import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.theme.Theme
 
 @Composable
@@ -120,9 +120,9 @@ private fun DesktopOsInstructions(
  * and then [commandResList] in the same order, starting from %3$s.
  */
 private enum class DesktopOs(
-    @StringRes val titleRes: Int,
-    @StringRes val instructionsRes: Int,
-    @StringRes val downloadLinkRes: Int,
+    @param:StringRes val titleRes: Int,
+    @param:StringRes val instructionsRes: Int,
+    @param:StringRes val downloadLinkRes: Int,
     val commandResList: List<Int>,
 ) {
     WINDOWS(

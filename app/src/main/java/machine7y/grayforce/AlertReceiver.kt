@@ -10,8 +10,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import machine7y.grayforce.data.DeviceSettingsRepository
+import machine7y.grayforce.data.GrayscaleSwitchRepository
 import machine7y.grayforce.data.SettingsRepository
-import machine7y.grayforce.presentation.utils.switchGrayscale
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -21,6 +21,8 @@ class AlertReceiver : BroadcastReceiver() {
     lateinit var deviceSettingsRepository: DeviceSettingsRepository
     @Inject
     lateinit var settingsRepository: SettingsRepository
+    @Inject
+    lateinit var grayscaleSwitchRepository: GrayscaleSwitchRepository
 
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -32,11 +34,7 @@ class AlertReceiver : BroadcastReceiver() {
                 if (deviceSettingsRepository.isGrayscaleEnabled()) return@launch
                 if (!settingsRepository.grayForceEnabledFlow().first()) return@launch
 
-                switchGrayscale(
-                    context = context,
-                    settingsRepository = settingsRepository,
-                    deviceSettingsRepository = deviceSettingsRepository,
-                )
+                grayscaleSwitchRepository.switchGrayscale()
             } finally {
                 pendingResult.finish()
             }
