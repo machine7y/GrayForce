@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name" translatable="false">GrayForce</string>
+
+    <string name="github_link" translatable="false">https://github.com/machine7y/GrayForce</string>
+    <string name="platform_tools_page_link" translatable="false">https://developer.android.com/tools/releases/platform-tools</string>
+    <string name="platform_tools_windows_link" translatable="false">https://dl.google.com/android/repository/platform-tools-latest-windows.zip</string>
+    <string name="platform_tools_macos_link" translatable="false">https://dl.google.com/android/repository/platform-tools-latest-darwin.zip</string>
+    <string name="platform_tools_linux_link" translatable="false">https://dl.google.com/android/repository/platform-tools-latest-linux.zip</string>
+
+    <string name="desktop_os_windows" translatable="false">Windows</string>
+    <string name="desktop_os_macos" translatable="false">macOS</string>
+    <string name="desktop_os_linux" translatable="false">Linux</string>
+
+    <string name="command_windows_adb_devices" translatable="false">adb devices</string>
+    <string name="command_windows_grant" translatable="false">adb shell pm grant machine7y.grayforce android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="command_macos_open_folder" translatable="false">cd ~/Downloads/platform-tools</string>
+    <string name="command_linux_open_downloads" translatable="false">cd ~/Downloads</string>
+    <string name="command_linux_unzip" translatable="false">unzip platform-tools-latest-linux.zip</string>
+    <string name="command_linux_open_folder" translatable="false">cd platform-tools</string>
+    <string name="command_unix_adb_devices" translatable="false">./adb devices</string>
+    <string name="command_linux_sudo_kill_server" translatable="false">sudo ./adb kill-server</string>
+    <string name="command_linux_sudo_adb_devices" translatable="false">sudo ./adb devices</string>
+    <string name="command_unix_grant" translatable="false">./adb shell pm grant machine7y.grayforce android.permission.WRITE_SECURE_SETTINGS</string>
+</resources>

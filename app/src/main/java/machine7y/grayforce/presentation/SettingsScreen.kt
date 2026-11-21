@@ -80,7 +80,7 @@ fun SettingsScreen(deviceSettingsRepository: DeviceSettingsRepository, settingsR
         mutableStateOf(deviceSettingsRepository.hasWriteSecureSettingsPermission())
     }
 
-    val onTextClicked: suspend (String) -> Unit = {
+    val onCommandClicked: suspend (String) -> Unit = {
         val message = String.format(copiedMessageFormat, it)
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         clipboard.copyToClipboard(it)
@@ -126,14 +126,8 @@ fun SettingsScreen(deviceSettingsRepository: DeviceSettingsRepository, settingsR
                         .padding(20.dp),
                 )
             } else {
-                ClickableText(
-                    text = stringResource(R.string.installation_instructions),
-                    clickableTextList = listOf(
-                        stringResource(R.string.installation_instructions_clickable1),
-                        stringResource(R.string.installation_instructions_clickable2),
-                        stringResource(R.string.installation_instructions_clickable3),
-                    ),
-                    onTextClicked = onTextClicked,
+                InstallationInstructions(
+                    onCommandClicked = onCommandClicked,
                     modifier = Modifier
                         .weight(1f)
                         .padding(20.dp, 0.dp, 20.dp, 0.dp)
@@ -142,8 +136,7 @@ fun SettingsScreen(deviceSettingsRepository: DeviceSettingsRepository, settingsR
             }
             ClickableText(
                 text = githubLink,
-                clickableTextList = listOf(githubLink),
-                onTextClicked = onTextClicked,
+                linkList = listOf(githubLink),
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth(),
