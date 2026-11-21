@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="content_padding_vertical">8dp</dimen>
+    <dimen name="title_spacing_bottom">8dp</dimen>
+    <dimen name="switch_spacing_top">4dp</dimen>
+</resources>
