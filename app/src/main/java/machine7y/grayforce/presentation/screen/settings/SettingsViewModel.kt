@@ -4,10 +4,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import machine7y.grayforce.data.DeviceSettingsRepository
 import machine7y.grayforce.data.GrayscaleSwitchRepository
 import machine7y.grayforce.data.SettingsRepository
-import machine7y.grayforce.delayRange
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
-import machine7y.grayforce.presentation.utils.scaleValue
-import machine7y.grayforce.presentation.utils.unscaleValue
+import machine7y.grayforce.presentation.utils.DelayScale
 import javax.inject.Inject
 
 private const val DELAY_BUTTON_STEP = 1f
@@ -32,7 +30,12 @@ class SettingsViewModel @Inject constructor(
         }
         launch {
             settingsRepository.delayFlow().collect { delay ->
-                updateUiState { copy(delaySliderValue = delay.unscaleValue().toFloat()) }
+                val index = DelayScale.toIndex(delay)
+                updateUiState { copy(delaySliderValue = index.toFloat()) }
+                // A delay saved with an older scale may be off the grid or above its maximum: store the value
+                // the slider shows, otherwise the alarm would fire after a different delay.
+                val snappedDelay = DelayScale.toSeconds(index)
+                if (snappedDelay != delay) settingsRepository.setDelay(snappedDelay)
             }
         }
     }
@@ -52,12 +55,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun changeDelayBy(step: Float) {
-        updateUiState { copy(delaySliderValue = (delaySliderValue + step).coerceIn(delayRange)) }
+        updateUiState { copy(delaySliderValue = (delaySliderValue + step).coerceIn(DelayScale.sliderValueRange)) }
         saveDelay()
     }
 
     private fun saveDelay() {
-        val delay = state.delaySliderValue.toInt().scaleValue()
+        val delay = state.delaySeconds
         launch { settingsRepository.setDelay(delay) }
     }
 

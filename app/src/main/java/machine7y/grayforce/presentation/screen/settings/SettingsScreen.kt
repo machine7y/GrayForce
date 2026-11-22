@@ -46,15 +46,14 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import machine7y.grayforce.R
-import machine7y.grayforce.delayRange
 import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.compose.component.DebouncedIconButton
 import machine7y.grayforce.presentation.compose.effect.OnResumeEffect
 import machine7y.grayforce.presentation.compose.modifier.bottomShadow
 import machine7y.grayforce.presentation.theme.Theme
 import machine7y.grayforce.presentation.theme.appColorScheme
+import machine7y.grayforce.presentation.utils.DelayScale
 import machine7y.grayforce.presentation.utils.copyToClipboard
-import machine7y.grayforce.presentation.utils.scaleValue
 import machine7y.grayforce.presentation.utils.toDurationString
 
 @Composable
@@ -209,7 +208,7 @@ private fun Settings(
                         )
                     }
                     Text(
-                        text = state.delaySliderValue.toInt().scaleValue().toDurationString(context),
+                        text = state.delaySeconds.toDurationString(context),
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 20.sp,
                         textAlign = TextAlign.Center,
@@ -238,8 +237,8 @@ private fun Settings(
                     value = state.delaySliderValue,
                     onValueChange = { onEvent(SettingsEvent.DelaySliderValueChanged(it)) },
                     onValueChangeFinished = { onEvent(SettingsEvent.DelaySliderValueChangeFinished) },
-                    valueRange = delayRange,
-                    steps = delayRange.endInclusive.toInt() - delayRange.start.toInt(),
+                    valueRange = DelayScale.sliderValueRange,
+                    steps = DelayScale.sliderSteps,
                     enabled = !state.isGrayForceEnabled,
                     colors = SliderDefaults.colors(
                         thumbColor = MaterialTheme.appColorScheme.primary,
