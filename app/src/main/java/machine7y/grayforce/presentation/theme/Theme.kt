@@ -2,6 +2,7 @@ package machine7y.grayforce.presentation.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -9,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.unit.sp
 import machine7y.grayforce.R
 
 val LocalAppColors = staticCompositionLocalOf<AppColors> {
@@ -37,6 +39,13 @@ private val DarkColors = darkColorScheme(
     onSurfaceVariant = Color.Gray,
 )
 
+private val DefaultTypography = Typography()
+
+private val AppTypography = Typography(
+    headlineSmall = DefaultTypography.bodyLarge.copy(fontSize = 26.sp),
+    titleLarge = DefaultTypography.bodyLarge.copy(fontSize = 20.sp),
+)
+
 val MaterialTheme.appColorScheme: AppColors
     @Composable
     get() = LocalAppColors.current
@@ -61,6 +70,7 @@ fun Theme(
     CompositionLocalProvider(LocalAppColors provides appColors) {
         MaterialTheme(
             colorScheme = materialColors,
+            typography = AppTypography,
             content = content,
         )
     }

@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -14,9 +15,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import machine7y.grayforce.R
 
 private val linkStyles = TextLinkStyles(
     style = SpanStyle(
@@ -76,11 +76,11 @@ fun ClickableText(
 
     Text(
         text = annotatedText,
-        fontSize = 16.sp,
+        style = MaterialTheme.typography.bodyLarge,
         textAlign = textAlign,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier
-            .padding(8.dp),
+            .padding(dimensionResource(R.dimen.text_padding)),
     )
 }
 

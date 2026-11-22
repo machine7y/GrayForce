@@ -13,11 +13,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import machine7y.grayforce.R
 import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.theme.Theme
@@ -36,7 +35,7 @@ fun InstallationInstructions(
         ClickableText(
             text = stringResource(R.string.instructions_intro),
             modifier = Modifier
-                .padding(top = 12.dp),
+                .padding(top = dimensionResource(R.dimen.scrollable_text_padding_vertical)),
         )
         InstructionsTitle(R.string.instructions_safety_title)
         ClickableText(
@@ -53,7 +52,7 @@ fun InstallationInstructions(
             containerColor = MaterialTheme.colorScheme.background,
             contentColor = MaterialTheme.colorScheme.primary,
             modifier = Modifier
-                .padding(top = 8.dp),
+                .padding(top = dimensionResource(R.dimen.tab_row_padding_top)),
         ) {
             DesktopOs.entries.forEach { desktopOs ->
                 Tab(
@@ -77,7 +76,7 @@ fun InstallationInstructions(
         ClickableText(
             text = stringResource(R.string.instructions_problems_body),
             modifier = Modifier
-                .padding(bottom = 12.dp),
+                .padding(bottom = dimensionResource(R.dimen.scrollable_text_padding_vertical)),
         )
     }
 }
@@ -86,14 +85,14 @@ fun InstallationInstructions(
 private fun InstructionsTitle(@StringRes textRes: Int) {
     Text(
         text = stringResource(textRes),
-        fontSize = 20.sp,
+        style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
             .padding(
-                start = 8.dp,
-                top = 24.dp,
-                end = 8.dp,
+                start = dimensionResource(R.dimen.section_title_padding_horizontal),
+                top = dimensionResource(R.dimen.section_title_padding_top),
+                end = dimensionResource(R.dimen.section_title_padding_horizontal),
             ),
     )
 }

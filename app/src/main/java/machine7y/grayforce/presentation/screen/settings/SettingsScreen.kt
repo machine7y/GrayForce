@@ -41,8 +41,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import machine7y.grayforce.R
@@ -99,14 +97,14 @@ private fun SettingsScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .bottomShadow(
-                        height = 6.dp,
+                        height = dimensionResource(R.dimen.top_bar_shadow_height),
                         color = MaterialTheme.appColorScheme.shadow,
                     )
                     .height(TopAppBarDefaults.TopAppBarExpandedHeight),
             ) {
                 Text(
                     text = stringResource(R.string.app_name),
-                    fontSize = 26.sp,
+                    style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .align(Alignment.Center),
@@ -120,7 +118,7 @@ private fun SettingsScreenContent(
                         .fillMaxWidth()
                         .weight(1f)
                         .padding(
-                            horizontal = 20.dp,
+                            horizontal = dimensionResource(R.dimen.content_padding_horizontal),
                             vertical = dimensionResource(R.dimen.content_padding_vertical),
                         ),
                 )
@@ -129,7 +127,7 @@ private fun SettingsScreenContent(
                     onCommandClicked = onCommandClicked,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(20.dp, 0.dp, 20.dp, 0.dp)
+                        .padding(horizontal = dimensionResource(R.dimen.content_padding_horizontal))
                         .verticalScroll(rememberScrollState()),
                 )
             }
@@ -163,7 +161,7 @@ private fun Settings(
         ) {
             Text(
                 text = stringResource(R.string.setup_countdown_timer),
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -199,7 +197,7 @@ private fun Settings(
                                 color = incDecBackground,
                                 shape = CircleShape,
                             )
-                            .size(26.dp)
+                            .size(dimensionResource(R.dimen.round_icon_button_size_small))
                     ) {
                         Icon(
                             imageVector = Icons.Default.Remove,
@@ -210,7 +208,7 @@ private fun Settings(
                     Text(
                         text = state.delaySeconds.toDurationString(context),
                         color = MaterialTheme.colorScheme.primary,
-                        fontSize = 20.sp,
+                        style = MaterialTheme.typography.titleLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .weight(1f),
@@ -223,7 +221,7 @@ private fun Settings(
                                 color = incDecBackground,
                                 shape = CircleShape,
                             )
-                            .size(26.dp)
+                            .size(dimensionResource(R.dimen.round_icon_button_size_small))
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
