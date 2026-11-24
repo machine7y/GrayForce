@@ -1,6 +1,6 @@
 ---
-name: kotlin-style
-description: Code style, formatting and naming conventions for Android projects in Kotlin — 120-char line limit, Android Studio import order, named arguments and trailing commas, blank-line rules, collection suffixes, UseCase/DataSource suffixes, extensions, delegates instead of lateinit, null-free state, no hardcoded strings, plus resource and drawable naming (svg_/ic_/img_/bg_/sel_/gif_). Use this skill whenever writing, generating, refactoring or reviewing Kotlin code for Android, and whenever creating or naming any drawable, string, dimen, color or layout resource — apply it even when the user does not explicitly ask about code style.
+name: android-kotlin-style
+description: Code style, formatting and naming conventions for Android projects in Kotlin — 120-char line limit, file size limits per file type and how to split large files, Android Studio import order, named arguments and trailing commas, blank-line rules, collection suffixes, UseCase/DataSource suffixes, extensions, delegates instead of lateinit, null-free state, no hardcoded strings, plus resource and drawable naming (svg_/ic_/img_/bg_/sel_/gif_). Use this skill whenever writing, generating, refactoring, splitting or reviewing Kotlin code for Android, and whenever creating or naming any drawable, string, dimen, color or layout resource — apply it even when the user does not explicitly ask about code style.
 ---
 
 # Android Kotlin Style
@@ -104,6 +104,81 @@ Exception — technical strings that are never shown to the user and are used on
 
 ---
 
+## File size
+
+Count physical lines of the file (`wc -l`): package, imports, comments and blank lines included.
+
+### Limits by file type
+
+| File | Check at | Split at |
+|---|---|---|
+| UseCase | 100 | 150 |
+| Compose UI: composables with their previews | 300 | 500 |
+| Test class | 500 | 800 |
+| Any other file with logic: ViewModel, Repository, DataSource, Delegate, Fragment, Activity, custom View | 200 | 400 |
+
+- **Check at** — confirm the file has one responsibility. If it has two or more, split it now.
+- **Split at** — splitting is required, unless the file is homogeneous or generated.
+
+The limits are tighter than detekt's `LargeClass` (600 lines per class) on purpose: an agent reads whole files into context, and in a long file an edit more often lands on the wrong one of several similar blocks.
+
+### Homogeneous files
+
+A file is homogeneous when all three hold:
+
+1. It is a sequence of entries of one kind: fields, constants, `when` branches, sealed subclasses, annotated declarations (`@GET`, `@Query`, `@Provides`, `@Binds`), migrations.
+2. Each entry is self-contained: changing one doesn't require reading the others.
+3. Each entry is a single expression or call — however many lines its column layout takes — or a nested `when` whose branches meet the same rule (a state × event table). No `if`, loops, `try` or local variables inside an entry.
+
+A homogeneous file has no line limit while all its entries belong to one scope:
+
+| File | Scope of one file |
+|---|---|
+| Mapper | one source type to one target type, with their nested types |
+| DTO, database entity, network or protobuf model | one external schema |
+| State machine, reducer | one flow |
+| Sealed hierarchy: events, actions, errors, destinations | one hierarchy |
+| Constants, keys, design tokens | one domain |
+| `when` lookup table: enum → resource | one enum |
+| DI module | one feature or layer |
+| Retrofit interface, Room DAO | one backend resource, one table |
+| Navigation graph | one graph |
+| Database migrations | one database |
+| Test fixtures, fake data | one model |
+
+- An entry breaks rule 3 → its body moves into a named private function. Once these functions push the file past 400 lines, they move into a separate class with a role suffix; the table itself stays.
+- Entries of different scopes mix → split by scope. Direct subclasses of a sealed type may live in separate files of the same package and module.
+
+A DTO's field count follows the external schema. Domain models and UI state have no such reason: from 15 fields up, group fields that are read or updated together into nested data classes. A flat model stays flat only when no such group exists.
+
+Generated code isn't counted and isn't split by hand: build output and any source produced by a tool, even when it is committed to the repo.
+
+### How to split
+
+Split by responsibility: each new file has one role and a name with its role suffix.
+
+| File over the limit | What moves out |
+|---|---|
+| ViewModel | business operations → UseCase; domain → UI-state conversion → Mapper; an independent part of the screen state → a Delegate with its own state |
+| Repository | each data source → its own DataSource; conversion → Mapper |
+| UseCase | each operation → its own UseCase; the original keeps only the orchestration |
+| Compose file | each component → its own file in the same package; a preview stays in the file of its composable |
+| Test class | each tested behavior → `<Subject><Behavior>Test`; shared setup → factory functions in a fixtures file. If the subject is over its own limit, split the subject first |
+
+Forbidden ways to shrink a file:
+
+- cutting by line count into numbered parts;
+- moving a class's private functions into an extensions file only to shorten the class;
+- dump files: `*Utils`, `*Helper`, a file holding all extensions of one class.
+
+### When a limit is hit
+
+- **New code** — lay out the files so that none passes its split threshold.
+- **Adding to a file past its split threshold, or pushing it past** — put the new code into a new file by responsibility. Don't restructure the existing code without a request: report the file's line count and propose the split.
+- **Review** — name the file, its line count, the threshold and the split by responsibility.
+
+---
+
 ## Resources
 
 A resource's name describes **the resource itself**, not the screen or feature that uses it. A resource outlives a feature. Exception — strings: group them by screen with a `<screen>_` prefix, because text without screen context isn't reused.
@@ -157,3 +232,4 @@ Go through the list before handing off the code:
 10. No inline values from the Hardcoding table.
 11. Resource names describe the resource, not the feature; drawable prefix chosen by the `sel_`/`bg_` → format rule.
 12. Comments explain "why," not restate "what."
+13. No file past its split threshold, except homogeneous and generated ones; a file past its check threshold has one responsibility.

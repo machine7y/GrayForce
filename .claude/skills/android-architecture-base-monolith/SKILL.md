@@ -1,5 +1,5 @@
 ---
-name: architecture-base-monolith
+name: android-architecture-base-monolith
 description: Base architecture scaffold for a single-module Android project — core/domain/data/presentation layer packages inside `:app` and their import rules, Hilt wiring, base MVVM and use-case classes, the interface/implementation pattern for sources and providers. Apply right after creating a new project to lay out this structure; in a project already built on this template — before adding a screen/ViewModel/UseCase/Source/Provider, a Hilt binding or a Gradle dependency, to follow the same patterns.
 ---
 

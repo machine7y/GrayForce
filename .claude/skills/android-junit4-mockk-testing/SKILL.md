@@ -1,5 +1,5 @@
 ---
-name: junit4-mockk-testing
+name: android-junit4-mockk-testing
 description: Local unit tests (`src/test`) for Kotlin/Android code with JUnit 4, MockK, kotlinx-coroutines-test, Truth and Turbine — dependencies, test class template, which tests to write (positive, negative, equivalence classes, boundary values), mocks vs. fakes, coroutine, ViewModel and Flow testing, and the traps that make tests hang or pass without checking anything. Load when writing, fixing, reviewing or running such tests or adding their dependencies. Not for JUnit 5, Kotest or Mockito projects, instrumented tests or Compose UI tests.
 ---
 
