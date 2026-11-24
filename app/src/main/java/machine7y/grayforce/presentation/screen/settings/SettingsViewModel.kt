@@ -66,7 +66,7 @@ class SettingsViewModel @Inject constructor(
 
     private fun setGrayForceEnabled(isEnabled: Boolean) {
         launch {
-            settingsRepository.setGrayForceEnable(isEnabled)
+            settingsRepository.setGrayForceEnabled(isEnabled)
             grayscaleSwitchRepository.launchAlarmIfNeeded()
         }
     }

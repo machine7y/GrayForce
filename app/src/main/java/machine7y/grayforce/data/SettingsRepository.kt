@@ -8,7 +8,7 @@ interface SettingsRepository {
 
     fun delayFlow(): Flow<Int>
 
-    suspend fun setGrayForceEnable(isEnable: Boolean)
+    suspend fun setGrayForceEnabled(isEnabled: Boolean)
 
     fun grayForceEnabledFlow(): Flow<Boolean>
 }

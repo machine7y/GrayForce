@@ -161,7 +161,7 @@ private enum class DesktopOs(
 
 @Preview(showBackground = true)
 @Composable
-fun InstallationInstructionsPreview() {
+private fun InstallationInstructionsPreview() {
     Theme {
         InstallationInstructions(
             onCommandClicked = {},

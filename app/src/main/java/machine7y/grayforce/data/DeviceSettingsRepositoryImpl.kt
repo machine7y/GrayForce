@@ -11,7 +11,7 @@ import javax.inject.Singleton
 @Singleton
 class DeviceSettingsRepositoryImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
-): DeviceSettingsRepository {
+) : DeviceSettingsRepository {
 
     private val contentResolver
         get() = context.contentResolver
@@ -21,25 +21,18 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         /* permission = */ Manifest.permission.WRITE_SECURE_SETTINGS,
     ) == PermissionChecker.PERMISSION_GRANTED
 
-    override fun enableGrayscale() {
-        val resolver = contentResolver
-
-        Settings.Secure.putInt(resolver, DALTONIZER, MONOCHROMACY)
-        Settings.Secure.putInt(resolver, DALTONIZER_ENABLED, 1)
-    }
-
     override fun disableGrayscale() {
-        Settings.Secure.putInt(contentResolver, DALTONIZER_ENABLED, 0)
+        Settings.Secure.putInt(contentResolver, DALTONIZER_ENABLED, SETTING_OFF)
     }
 
     override fun isGrayscaleEnabled(): Boolean {
-        val isEnabled = Settings.Secure.getInt(contentResolver, DALTONIZER_ENABLED, 0) != 0
-        val mode = Settings.Secure.getInt(contentResolver, DALTONIZER, -1)
+        val isEnabled = Settings.Secure.getInt(contentResolver, DALTONIZER_ENABLED, SETTING_OFF) != SETTING_OFF
+        val mode = Settings.Secure.getInt(contentResolver, DALTONIZER, DALTONIZER_MODE_UNSET)
 
         return isEnabled && mode == MONOCHROMACY
     }
 
-    override fun switch() {
+    override fun toggleGrayscale() {
         if (isGrayscaleEnabled()) {
             disableGrayscale()
         } else {
@@ -47,11 +40,22 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         }
     }
 
+    private fun enableGrayscale() {
+        val resolver = contentResolver
+
+        Settings.Secure.putInt(resolver, DALTONIZER, MONOCHROMACY)
+        Settings.Secure.putInt(resolver, DALTONIZER_ENABLED, SETTING_ON)
+    }
+
     companion object {
 
         private const val DALTONIZER_ENABLED = "accessibility_display_daltonizer_enabled"
         private const val DALTONIZER = "accessibility_display_daltonizer"
 
+        private const val SETTING_ON = 1
+        private const val SETTING_OFF = 0
+
         private const val MONOCHROMACY = 0
+        private const val DALTONIZER_MODE_UNSET = -1
     }
 }

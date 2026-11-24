@@ -10,7 +10,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import machine7y.grayforce.DEFAULT_DELAY
-import machine7y.grayforce.DEFAULT_GRAY_FORCE_ENABLE
+import machine7y.grayforce.DEFAULT_GRAY_FORCE_ENABLED
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -38,15 +38,15 @@ class SettingsRepositoryImpl @Inject constructor(
         preferences[delayKey] ?: DEFAULT_DELAY
     }
 
-    override suspend fun setGrayForceEnable(isEnable: Boolean) {
+    override suspend fun setGrayForceEnabled(isEnabled: Boolean) {
         context.dataStore.updateData {
             it.toMutablePreferences().also { preferences ->
-                preferences[grayForceEnabledKey] = isEnable
+                preferences[grayForceEnabledKey] = isEnabled
             }
         }
     }
 
     override fun grayForceEnabledFlow(): Flow<Boolean> = context.dataStore.data.map { preferences ->
-        preferences[grayForceEnabledKey] ?: DEFAULT_GRAY_FORCE_ENABLE
+        preferences[grayForceEnabledKey] ?: DEFAULT_GRAY_FORCE_ENABLED
     }
 }

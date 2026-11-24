@@ -12,7 +12,7 @@ suspend fun Clipboard.copyToClipboard(text: String) {
             ClipData.newPlainText(
                 /* label = */ LABEL,
                 /* text = */ text,
-            )
-        )
+            ),
+        ),
     )
 }

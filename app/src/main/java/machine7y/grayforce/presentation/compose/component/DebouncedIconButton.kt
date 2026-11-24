@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val DEBOUNCE = 300L
+private const val DEBOUNCE_MILLIS = 300L
 
 @Composable
 fun DebouncedIconButton(
@@ -33,10 +33,10 @@ fun DebouncedIconButton(
             onClick()
 
             coroutineScope.launch {
-                delay(DEBOUNCE)
+                delay(DEBOUNCE_MILLIS)
                 clickable = true
             }
-        }
+        },
     ) {
         content()
     }

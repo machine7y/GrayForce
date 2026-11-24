@@ -25,7 +25,7 @@ class GrayscaleSwitchRepositoryImpl @Inject constructor(
 
     override suspend fun switchGrayscale(shouldUpdateMainTileService: Boolean) {
         beforeSwitchLaunchAlarmIfNeeded()
-        deviceSettingsRepository.switch()
+        deviceSettingsRepository.toggleGrayscale()
 
         if (shouldUpdateMainTileService) {
             delay(MAIN_TILE_SERVICE_UPDATE_DELAY_MILLIS)

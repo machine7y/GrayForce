@@ -197,7 +197,7 @@ private fun Settings(
                                 color = incDecBackground,
                                 shape = CircleShape,
                             )
-                            .size(dimensionResource(R.dimen.round_icon_button_size_small))
+                            .size(dimensionResource(R.dimen.round_icon_button_size_small)),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Remove,
@@ -221,7 +221,7 @@ private fun Settings(
                                 color = incDecBackground,
                                 shape = CircleShape,
                             )
-                            .size(dimensionResource(R.dimen.round_icon_button_size_small))
+                            .size(dimensionResource(R.dimen.round_icon_button_size_small)),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
@@ -279,7 +279,7 @@ private fun Settings(
                         color = MaterialTheme.appColorScheme.primary,
                         shape = CircleShape,
                     )
-                    .align(Alignment.CenterHorizontally)
+                    .align(Alignment.CenterHorizontally),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_circle_arrows),

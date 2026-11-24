@@ -17,8 +17,8 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindDeviceSecureSettingsRepository(
-        deviceSettingsRepository: DeviceSettingsRepositoryImpl
-    ): DeviceSettingsRepository
+        deviceSettingsRepository: DeviceSettingsRepositoryImpl,
+    ):DeviceSettingsRepository
 
     @Binds
     abstract fun bindSettingsRepository(settingsRepository: SettingsRepositoryImpl): SettingsRepository
