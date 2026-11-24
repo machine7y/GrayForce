@@ -21,10 +21,16 @@ class GrayscaleSwitchRepositoryImpl @Inject constructor(
     }
 
     override suspend fun launchAlarmIfNeeded() {
-        if (deviceSettingsRepository.isGrayscaleEnabled()) return
-        if (!settingsRepository.grayForceEnabledFlow().first()) return
+        if (!shouldForceGrayscale()) return
 
         scheduleAlarm()
+    }
+
+    override suspend fun enableGrayscaleOnAlarm(): Boolean {
+        if (!shouldForceGrayscale()) return false
+
+        switchGrayscale()
+        return true
     }
 
     private suspend fun beforeSwitchLaunchAlarmIfNeeded() {
@@ -33,6 +39,9 @@ class GrayscaleSwitchRepositoryImpl @Inject constructor(
 
         scheduleAlarm()
     }
+
+    private suspend fun shouldForceGrayscale(): Boolean =
+        !deviceSettingsRepository.isGrayscaleEnabled() && settingsRepository.grayForceEnabledFlow().first()
 
     private suspend fun scheduleAlarm() {
         alarmScheduler.scheduleAlarm(settingsRepository.delayFlow().first() * MILLIS_IN_ONE_SECOND)
