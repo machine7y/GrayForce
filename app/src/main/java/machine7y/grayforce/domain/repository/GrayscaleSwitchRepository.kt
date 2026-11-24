@@ -2,7 +2,7 @@ package machine7y.grayforce.domain.repository
 
 interface GrayscaleSwitchRepository {
 
-    suspend fun switchGrayscale(shouldUpdateMainTileService: Boolean = true)
+    suspend fun switchGrayscale()
 
     suspend fun launchAlarmIfNeeded()
 }

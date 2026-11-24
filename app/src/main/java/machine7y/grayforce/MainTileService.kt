@@ -37,7 +37,7 @@ class MainTileService : TileService() {
         }
 
         coroutineScope.launch {
-            grayscaleSwitchRepository.switchGrayscale(shouldUpdateMainTileService = false)
+            grayscaleSwitchRepository.switchGrayscale()
         }
         forceUpdateTile()
     }

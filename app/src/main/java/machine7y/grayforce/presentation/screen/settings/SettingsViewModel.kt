@@ -1,6 +1,7 @@
 package machine7y.grayforce.presentation.screen.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
+import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
@@ -15,6 +16,7 @@ class SettingsViewModel @Inject constructor(
     private val deviceSettingsRepository: DeviceSettingsRepository,
     private val settingsRepository: SettingsRepository,
     private val grayscaleSwitchRepository: GrayscaleSwitchRepository,
+    private val mainTileProvider: MainTileProvider,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
         hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
@@ -43,18 +45,25 @@ class SettingsViewModel @Inject constructor(
 
     override fun onEvent(event: SettingsEvent) {
         when (event) {
+            is SettingsEvent.DelaySliderValueChanged -> updateUiState { copy(delaySliderValue = event.value) }
+            is SettingsEvent.GrayForceCheckedChanged -> setGrayForceEnabled(event.isChecked)
             SettingsEvent.Resumed -> updateUiState {
                 copy(
                     hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
                     canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
                 )
             }
-            is SettingsEvent.DelaySliderValueChanged -> updateUiState { copy(delaySliderValue = event.value) }
             SettingsEvent.DelaySliderValueChangeFinished -> saveDelay()
             SettingsEvent.DelayDecreaseClicked -> changeDelayBy(-DELAY_BUTTON_STEP)
             SettingsEvent.DelayIncreaseClicked -> changeDelayBy(DELAY_BUTTON_STEP)
-            is SettingsEvent.GrayForceCheckedChanged -> setGrayForceEnabled(event.isChecked)
-            SettingsEvent.SwitchGrayscaleClicked -> launch { grayscaleSwitchRepository.switchGrayscale() }
+            SettingsEvent.SwitchGrayscaleClicked -> switchGrayscale()
+        }
+    }
+
+    private fun switchGrayscale() {
+        launch {
+            grayscaleSwitchRepository.switchGrayscale()
+            mainTileProvider.requestUpdate()
         }
     }
 
