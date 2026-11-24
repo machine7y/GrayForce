@@ -1,4 +1,4 @@
-package machine7y.grayforce.data
+package machine7y.grayforce.domain.repository
 
 interface GrayscaleSwitchRepository {
 

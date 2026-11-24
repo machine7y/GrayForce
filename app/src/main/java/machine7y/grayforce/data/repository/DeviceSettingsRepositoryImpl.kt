@@ -1,10 +1,13 @@
-package machine7y.grayforce.data
+package machine7y.grayforce.data.repository
 
 import android.Manifest
+import android.app.AlarmManager
 import android.content.Context
 import android.provider.Settings
 import androidx.core.content.PermissionChecker
 import dagger.hilt.android.qualifiers.ApplicationContext
+import machine7y.grayforce.core.utils.OsVersion
+import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,6 +23,9 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         /* context = */ context,
         /* permission = */ Manifest.permission.WRITE_SECURE_SETTINGS,
     ) == PermissionChecker.PERMISSION_GRANTED
+
+    override fun canScheduleExactAlarms(): Boolean =
+        !OsVersion.atLeastS() || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
     override fun disableGrayscale() {
         Settings.Secure.putInt(contentResolver, DALTONIZER_ENABLED, SETTING_OFF)

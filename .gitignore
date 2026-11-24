@@ -12,3 +12,4 @@ local.properties
 # Claude Code: personal settings and local skill metadata
 .claude/settings.local.json
 .claude/skills/*/metadata.txt
+/TODO.md

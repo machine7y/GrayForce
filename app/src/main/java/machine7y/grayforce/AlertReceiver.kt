@@ -9,9 +9,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import machine7y.grayforce.data.DeviceSettingsRepository
-import machine7y.grayforce.data.GrayscaleSwitchRepository
-import machine7y.grayforce.data.SettingsRepository
+import machine7y.grayforce.domain.repository.DeviceSettingsRepository
+import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.repository.SettingsRepository
 import javax.inject.Inject
 
 @AndroidEntryPoint

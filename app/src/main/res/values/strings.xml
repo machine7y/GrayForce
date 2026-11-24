@@ -5,6 +5,8 @@
     <string name="duration_seconds">%1$ds</string>
     <string name="duration_minutes">%1$dm</string>
     <string name="duration_hours">%1$dh</string>
+    <string name="settings_exact_alarm_warning">The timer needs permission to set alarms and reminders. Without it, Android may switch to grayscale much later than you chose.</string>
+    <string name="settings_exact_alarm_allow">Allow</string>
 
     <string name="instructions_intro">GrayForce keeps your screen in grayscale. If you turn colors back on, the app switches to grayscale again after the time you choose.\n\nBefore the first use, the app needs one special permission. Android doesn\'t let you grant it in the phone\'s settings: it\'s given once, from a computer, over a USB cable. No root is needed, and you\'ll need the computer only this one time.</string>
     <string name="instructions_safety_title">Is it safe?</string>

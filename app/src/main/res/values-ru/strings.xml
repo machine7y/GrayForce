@@ -5,6 +5,8 @@
     <string name="duration_seconds">%1$dс</string>
     <string name="duration_minutes">%1$dмин</string>
     <string name="duration_hours">%1$dч</string>
+    <string name="settings_exact_alarm_warning">Таймеру нужно разрешение на будильники и напоминания. Без него Android может включить серый режим намного позже выбранного времени.</string>
+    <string name="settings_exact_alarm_allow">Разрешить</string>
 
     <string name="instructions_intro">GrayForce держит экран в оттенках серого. Если снова включить цвета, приложение вернёт серый режим через выбранное вами время.\n\nПеред первым запуском приложению нужно одно специальное разрешение. В настройках телефона его выдать нельзя: оно выдаётся один раз с компьютера через USB-кабель. Root не нужен, а компьютер понадобится только в этот раз.</string>
     <string name="instructions_safety_title">Это безопасно?</string>

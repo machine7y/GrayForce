@@ -1,4 +1,4 @@
-package machine7y.grayforce.data
+package machine7y.grayforce.data.repository
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -9,8 +9,9 @@ import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import machine7y.grayforce.DEFAULT_DELAY
-import machine7y.grayforce.DEFAULT_GRAY_FORCE_ENABLED
+import machine7y.grayforce.domain.DEFAULT_DELAY
+import machine7y.grayforce.domain.DEFAULT_GRAY_FORCE_ENABLED
+import machine7y.grayforce.domain.repository.SettingsRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 

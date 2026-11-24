@@ -159,6 +159,13 @@ private fun Settings(
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight),
         ) {
+            if (!state.canScheduleExactAlarms) {
+                ExactAlarmPermissionWarning(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = dimensionResource(R.dimen.title_spacing_bottom)),
+                )
+            }
             Text(
                 text = stringResource(R.string.setup_countdown_timer),
                 style = MaterialTheme.typography.titleLarge,
@@ -296,7 +303,10 @@ private fun Settings(
 private fun SettingsScreenPreview() {
     Theme {
         SettingsScreenContent(
-            state = SettingsState(hasWriteSecureSettingsPermission = true),
+            state = SettingsState(
+                hasWriteSecureSettingsPermission = true,
+                canScheduleExactAlarms = false,
+            ),
             onEvent = {},
         )
     }

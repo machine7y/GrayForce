@@ -11,4 +11,7 @@
     <dimen name="text_padding">8dp</dimen>
     <dimen name="title_spacing_bottom">30dp</dimen>
     <dimen name="top_bar_shadow_height">6dp</dimen>
+    <dimen name="warning_border_width">1dp</dimen>
+    <dimen name="warning_corner_radius">12dp</dimen>
+    <dimen name="warning_padding">12dp</dimen>
 </resources>

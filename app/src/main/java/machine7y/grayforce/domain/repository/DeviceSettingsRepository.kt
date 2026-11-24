@@ -1,8 +1,10 @@
-package machine7y.grayforce.data
+package machine7y.grayforce.domain.repository
 
 interface DeviceSettingsRepository {
 
     fun hasWriteSecureSettingsPermission(): Boolean
+
+    fun canScheduleExactAlarms(): Boolean
 
     fun disableGrayscale()
 

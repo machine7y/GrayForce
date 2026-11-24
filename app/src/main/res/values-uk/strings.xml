@@ -5,6 +5,8 @@
     <string name="duration_seconds">%1$dс</string>
     <string name="duration_minutes">%1$dхв</string>
     <string name="duration_hours">%1$dгод</string>
+    <string name="settings_exact_alarm_warning">Таймеру потрібен дозвіл на будильники й нагадування. Без нього Android може увімкнути сірий режим набагато пізніше за вибраний час.</string>
+    <string name="settings_exact_alarm_allow">Дозволити</string>
 
     <string name="instructions_intro">GrayForce тримає екран у відтінках сірого. Якщо знову увімкнути кольори, застосунок поверне сірий режим через вибраний вами час.\n\nПеред першим запуском застосунку потрібен один спеціальний дозвіл. У налаштуваннях телефона його надати не можна: він надається один раз із комп’ютера через USB-кабель. Root не потрібен, а комп’ютер знадобиться лише цього разу.</string>
     <string name="instructions_safety_title">Це безпечно?</string>

@@ -1,9 +1,9 @@
 package machine7y.grayforce.presentation.screen.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
-import machine7y.grayforce.data.DeviceSettingsRepository
-import machine7y.grayforce.data.GrayscaleSwitchRepository
-import machine7y.grayforce.data.SettingsRepository
+import machine7y.grayforce.domain.repository.DeviceSettingsRepository
+import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.repository.SettingsRepository
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
 import machine7y.grayforce.presentation.utils.DelayScale
 import javax.inject.Inject
@@ -18,6 +18,7 @@ class SettingsViewModel @Inject constructor(
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
         hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
+        canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
     ),
     initialInternalState = SettingsInternalState,
 ) {
@@ -43,7 +44,10 @@ class SettingsViewModel @Inject constructor(
     override fun onEvent(event: SettingsEvent) {
         when (event) {
             SettingsEvent.Resumed -> updateUiState {
-                copy(hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission())
+                copy(
+                    hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
+                    canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
+                )
             }
             is SettingsEvent.DelaySliderValueChanged -> updateUiState { copy(delaySliderValue = event.value) }
             SettingsEvent.DelaySliderValueChangeFinished -> saveDelay()

@@ -1,4 +1,4 @@
-package machine7y.grayforce.data
+package machine7y.grayforce.data.repository
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -11,6 +11,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import machine7y.grayforce.AlertReceiver
 import machine7y.grayforce.MainTileService
+import machine7y.grayforce.domain.repository.DeviceSettingsRepository
+import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.repository.SettingsRepository
 import javax.inject.Inject
 
 private const val MILLIS_IN_ONE_SECOND = 1000
@@ -63,7 +66,8 @@ class GrayscaleSwitchRepositoryImpl @Inject constructor(
         try {
             alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
         } catch (_: SecurityException) {
-            // no operation
+            // Exact alarm permission was revoked (Android 12+): fall back to an inexact alarm that may fire later.
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
         }
     }
 }

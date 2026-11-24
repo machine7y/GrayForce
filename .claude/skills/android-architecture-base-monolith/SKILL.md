@@ -30,7 +30,9 @@ and leave this file as it is.
 | root package | all | `App` only |
 
 - `core` and `domain` don't import `android.*` or `androidx.*`. Code that needs the Android SDK goes
-  to `data` or `presentation`.
+  to `data` or `presentation`. The one exception is `core/utils/OsVersion.kt`: it imports
+  `android.os.Build.VERSION_CODES` and `androidx.annotation.ChecksSdkIntAtLeast`, see section
+  "Android version checks".
 - `presentation` and `data` don't import each other. They meet only through `domain` and `core`
   interfaces, wired by Hilt.
 - `domain` and `presentation` never import an `*Impl` class.
@@ -39,7 +41,8 @@ and leave this file as it is.
   replaced. Every printed line is a violation:
   ```bash
   src=app/src/main/java/app_package
-  grep -rnE '^import (android|androidx)\.' $src/core $src/domain
+  grep -rnE '^import (android|androidx)\.' $src/core $src/domain \
+    | grep -vE 'core/utils/OsVersion\.kt:[0-9]+:import (android\.os\.Build\.VERSION_CODES|androidx\.annotation\.ChecksSdkIntAtLeast)$'
   grep -rnE '^import <app_package>\.(domain|data|presentation)\.' $src/core
   grep -rnE '^import <app_package>\.(data|presentation)\.' $src/domain
   grep -rnE '^import <app_package>\.data\.' $src/presentation
@@ -62,12 +65,13 @@ and leave this file as it is.
 | Placeholder | Where | Replaced with |
 |---|---|---|
 | directory `app_package` | paths under `src/main/java/`, the layer check | the app package as a path: `com/example/app` |
-| `<app_package>` | the layer check | the app package: `com.example.app` |
+| `<app_package>` | the layer check, `import` lines of `.kt` files | the app package: `com.example.app` |
 | `<package>` | first line of every `.kt` file | the `package` declaration: the app package plus the directories after `app_package/`. `app_package/App.kt` → `package com.example.app`, `app_package/core/di/ProviderModule.kt` → `package com.example.app.core.di` |
 | `<hilt_version>`, `<androidx_hilt_version>`, `<ksp_version>` | `gradle/libs.versions.toml` | the latest stable release |
 
 The `import` lines of each `.kt` file are sorted lexicographically, `java`, `javax` and `kotlin`
-imports last. An import added during layout goes to its sorted place.
+imports last. An import added during layout goes to its sorted place. Imports that start with
+`<app_package>` are moved to their sorted place after the replacement.
 
 ## Laying out a new project
 
@@ -119,13 +123,13 @@ it before step 1: a failure there is the wizard's, not the template's, and is fi
     └── src/main/
         ├── AndroidManifest.xml                  <application android:name=".App">, activity declarations
         └── java/app_package/
-            ├── App.kt                           @HiltAndroidApp
+            ├── App.kt                           @HiltAndroidApp, OsVersion.init
             │
             ├── core/                            pure Kotlin, visible to all layers
             │   ├── di/         ProviderModule.kt    binds XxxProvider → XxxProviderImpl
             │   ├── provider/   XxxProvider.kt       interface
             │   │               XxxProviderImpl.kt   implementation that needs no Android SDK
-            │   ├── utils/                       pure Kotlin utilities
+            │   ├── utils/      OsVersion.kt     pure Kotlin utilities; OsVersion: Android version checks
             │   └── Constant.kt
             │
             ├── domain/                          pure Kotlin
@@ -155,7 +159,7 @@ it before step 1: a failure there is the wizard's, not the template's, and is fi
                 │   └── Router.kt                navigation — a separate mechanism, not via Label/labelFlow
                 ├── screen/<feature>/[mapper/]   specific screens: ViewModel + InternalState/State/Event/Label + mappers
                 ├── theme/
-                ├── utils/      OsUtils.kt       Android utilities of the UI layer
+                ├── utils/                       Android utilities of the UI layer
                 ├── Constant.kt
                 └── MainActivity.kt              @AndroidEntryPoint
 ```
@@ -207,6 +211,24 @@ than one layer. `core/provider/XxxProvider` declares the interface.
 
 `XxxProviderImpl` is a class with `@Inject constructor`, bound with
 `@Binds fun bindXxxProvider(impl: XxxProviderImpl): XxxProvider`.
+
+## Android version checks
+
+Code in every layer checks the Android version only through `core/utils/OsVersion`, never through
+`Build.VERSION.SDK_INT` directly. `OsVersion` keeps the version it gets from `init`, so `core`
+doesn't read `Build.VERSION.SDK_INT` and unit tests set any version.
+
+- `App` calls `OsVersion.init(Build.VERSION.SDK_INT)` in its `init` block, not in `onCreate`:
+  content providers start before `onCreate`.
+- A check before `init` throws `IllegalStateException`. A composable calls `OsVersion` only in
+  callbacks, not during composition: `@Preview` doesn't create `App`.
+- One function per API level: `atLeastX()`, where `X` is the `Build.VERSION_CODES` letter.
+- Each function carries `@ChecksSdkIntAtLeast(api = VERSION_CODES.X)`. Lint reads it at the call
+  site: without it every call guarded by the function is a `NewApi` error.
+- `OsVersion.kt` imports `android.os.Build.VERSION_CODES`, not `android.os.Build`. Its fields are
+  compile-time constants inlined into the bytecode, so unit tests don't touch `android.os.Build`.
+- A unit test that depends on the version calls `OsVersion.init(...)` in `@Before`: the value
+  stays in the `object` between tests of one JVM.
 
 ## Domain: base use case
 
@@ -264,3 +286,4 @@ cases, they can optionally be grouped in a subfolder named after that feature:
 
 Android utilities sit in `utils/` of the layer that uses them: `presentation/utils/`,
 `data/utils/`. A capability that `domain` or both `data` and `presentation` need is a provider.
+Android version checks are the exception: they go through `core/utils/OsVersion`.
