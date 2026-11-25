@@ -12,7 +12,8 @@ import machine7y.grayforce.MainDispatcherRule
 import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.FakeSettingsRepository
-import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
+import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import org.junit.Rule
 import org.junit.Test
 
@@ -23,7 +24,8 @@ class SettingsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val deviceSettingsRepository = mockk<DeviceSettingsRepository>()
-    private val grayscaleSwitchRepository = mockk<GrayscaleSwitchRepository>()
+    private val switchGrayscaleUseCase = mockk<SwitchGrayscaleUseCase>()
+    private val scheduleGrayscaleAlarmIfNeededUseCase = mockk<ScheduleGrayscaleAlarmIfNeededUseCase>()
     private val mainTileProvider = mockk<MainTileProvider>()
 
     @Test
@@ -153,7 +155,7 @@ class SettingsViewModelTest {
         stubDeviceFlags()
         val settingsRepository = FakeSettingsRepository(isGrayForceEnabled = false)
         var isGrayForceEnabledOnAlarmLaunch: Boolean? = null
-        coEvery { grayscaleSwitchRepository.launchAlarmIfNeeded() } answers {
+        coEvery { scheduleGrayscaleAlarmIfNeededUseCase() } answers {
             isGrayForceEnabledOnAlarmLaunch = settingsRepository.isGrayForceEnabled
         }
         val viewModel = createSettingsViewModel(settingsRepository)
@@ -167,14 +169,14 @@ class SettingsViewModelTest {
     @Test
     fun `switch grayscale click switches grayscale before requesting tile update`() = runTest {
         stubDeviceFlags()
-        coJustRun { grayscaleSwitchRepository.switchGrayscale() }
+        coJustRun { switchGrayscaleUseCase() }
         coJustRun { mainTileProvider.requestUpdate() }
         val viewModel = createSettingsViewModel()
 
         viewModel.onEvent(SettingsEvent.SwitchGrayscaleClicked)
 
         coVerifyOrder {
-            grayscaleSwitchRepository.switchGrayscale()
+            switchGrayscaleUseCase()
             mainTileProvider.requestUpdate()
         }
     }
@@ -192,7 +194,8 @@ class SettingsViewModelTest {
     ) = SettingsViewModel(
         deviceSettingsRepository = deviceSettingsRepository,
         settingsRepository = settingsRepository,
-        grayscaleSwitchRepository = grayscaleSwitchRepository,
+        switchGrayscaleUseCase = switchGrayscaleUseCase,
+        scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
         mainTileProvider = mainTileProvider,
     )
 }

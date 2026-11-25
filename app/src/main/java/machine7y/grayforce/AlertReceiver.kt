@@ -9,14 +9,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import machine7y.grayforce.core.provider.MainTileProvider
-import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.usecase.EnableGrayscaleOnAlarmUseCase
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class AlertReceiver : BroadcastReceiver() {
 
     @Inject
-    lateinit var grayscaleSwitchRepository: GrayscaleSwitchRepository
+    lateinit var enableGrayscaleOnAlarmUseCase: EnableGrayscaleOnAlarmUseCase
     @Inject
     lateinit var mainTileProvider: MainTileProvider
 
@@ -27,7 +27,7 @@ class AlertReceiver : BroadcastReceiver() {
 
         coroutineScope.launch {
             try {
-                if (grayscaleSwitchRepository.enableGrayscaleOnAlarm()) mainTileProvider.requestUpdate()
+                if (enableGrayscaleOnAlarmUseCase()) mainTileProvider.requestUpdate()
             } finally {
                 pendingResult.finish()
             }

@@ -3,8 +3,9 @@ package machine7y.grayforce.presentation.screen.settings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
-import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
+import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
+import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
 import machine7y.grayforce.presentation.utils.DelayScale
 import javax.inject.Inject
@@ -15,7 +16,8 @@ private const val DELAY_BUTTON_STEP = 1f
 class SettingsViewModel @Inject constructor(
     private val deviceSettingsRepository: DeviceSettingsRepository,
     private val settingsRepository: SettingsRepository,
-    private val grayscaleSwitchRepository: GrayscaleSwitchRepository,
+    private val switchGrayscaleUseCase: SwitchGrayscaleUseCase,
+    private val scheduleGrayscaleAlarmIfNeededUseCase: ScheduleGrayscaleAlarmIfNeededUseCase,
     private val mainTileProvider: MainTileProvider,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
@@ -62,7 +64,7 @@ class SettingsViewModel @Inject constructor(
 
     private fun switchGrayscale() {
         launch {
-            grayscaleSwitchRepository.switchGrayscale()
+            switchGrayscaleUseCase()
             mainTileProvider.requestUpdate()
         }
     }
@@ -80,7 +82,7 @@ class SettingsViewModel @Inject constructor(
     private fun setGrayForceEnabled(isEnabled: Boolean) {
         launch {
             settingsRepository.setGrayForceEnabled(isEnabled)
-            grayscaleSwitchRepository.launchAlarmIfNeeded()
+            scheduleGrayscaleAlarmIfNeededUseCase()
         }
     }
 }

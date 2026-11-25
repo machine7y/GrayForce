@@ -9,7 +9,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
-import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
+import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -18,7 +18,7 @@ class MainTileService : TileService() {
     @Inject
     lateinit var deviceSettingsRepository: DeviceSettingsRepository
     @Inject
-    lateinit var grayscaleSwitchRepository: GrayscaleSwitchRepository
+    lateinit var switchGrayscaleUseCase: SwitchGrayscaleUseCase
 
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -38,7 +38,7 @@ class MainTileService : TileService() {
         }
 
         coroutineScope.launch {
-            grayscaleSwitchRepository.switchGrayscale()
+            switchGrayscaleUseCase()
         }
         forceUpdateTile()
     }

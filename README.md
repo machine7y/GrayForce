@@ -206,17 +206,18 @@ presentation ──► domain ◄── data
      └──────► core ◄──────────┘
 ```
 
-- **`domain`** holds interfaces only: `SettingsRepository`, `DeviceSettingsRepository`, `GrayscaleSwitchRepository`
-  and `AlarmScheduler`. It has no Android dependencies.
-- **`data`** implements them: DataStore for user settings, `Settings.Secure` for the grayscale flag, `AlarmManager`
-  for scheduling. Hilt modules in `data/di` bind each implementation to its interface.
+- **`domain`** holds the data contracts (`SettingsRepository`, `DeviceSettingsRepository`, `AlarmScheduler`) and
+  the business logic in use cases: `SwitchGrayscaleUseCase`, `ScheduleGrayscaleAlarmIfNeededUseCase` and
+  `EnableGrayscaleOnAlarmUseCase`. It has no Android dependencies.
+- **`data`** implements the contracts: DataStore for user settings, `Settings.Secure` for the grayscale flag,
+  `AlarmManager` for scheduling. Hilt modules in `data/di` bind each implementation to its interface.
 - **`presentation`** is MVVM with a unidirectional data flow. `BaseViewModel` exposes an immutable `State` as a
   `StateFlow`, takes user actions as `Event`s through a single `onEvent()`, and emits one-off `Label`s through a
   `SharedFlow`. It also keeps a private `InternalState` that the UI never sees.
 - **`core`** holds code shared by all layers, such as the tile update provider and OS version checks.
 
 The Quick Settings tile (`MainTileService`) and the alarm receiver (`AlertReceiver`) are Android entry points. They
-get the same repositories from Hilt, so the screen, the tile and the alarm all go through one piece of switching
+get the same use cases from Hilt, so the screen, the tile and the alarm all go through one piece of switching
 logic.
 
 ### Key Android APIs
