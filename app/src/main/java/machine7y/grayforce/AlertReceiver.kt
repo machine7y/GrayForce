@@ -8,7 +8,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.usecase.EnableGrayscaleOnAlarmUseCase
 import javax.inject.Inject
 
@@ -17,8 +16,6 @@ class AlertReceiver : BroadcastReceiver() {
 
     @Inject
     lateinit var enableGrayscaleOnAlarmUseCase: EnableGrayscaleOnAlarmUseCase
-    @Inject
-    lateinit var mainTileProvider: MainTileProvider
 
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -27,7 +24,7 @@ class AlertReceiver : BroadcastReceiver() {
 
         coroutineScope.launch {
             try {
-                if (enableGrayscaleOnAlarmUseCase()) mainTileProvider.requestUpdate()
+                enableGrayscaleOnAlarmUseCase()
             } finally {
                 pendingResult.finish()
             }

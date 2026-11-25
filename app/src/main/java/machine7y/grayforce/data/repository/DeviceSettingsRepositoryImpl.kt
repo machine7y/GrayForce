@@ -3,9 +3,15 @@ package machine7y.grayforce.data.repository
 import android.Manifest
 import android.app.AlarmManager
 import android.content.Context
+import android.database.ContentObserver
 import android.provider.Settings
 import androidx.core.content.PermissionChecker
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.distinctUntilChanged
 import machine7y.grayforce.core.utils.OsVersion
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import javax.inject.Inject
@@ -38,6 +44,30 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         return isEnabled && mode == MONOCHROMACY
     }
 
+    override fun grayscaleEnabledFlow(): Flow<Boolean> = callbackFlow {
+        // No handler: onChange arrives on a binder thread, trySend is thread-safe.
+        val observer = object : ContentObserver(/* handler = */ null) {
+
+            override fun onChange(selfChange: Boolean) {
+                trySend(isGrayscaleEnabled())
+            }
+        }
+        GRAYSCALE_SETTING_NAME_LIST.forEach { name ->
+            contentResolver.registerContentObserver(
+                /* uri = */ Settings.Secure.getUriFor(name),
+                /* notifyForDescendants = */ false,
+                /* observer = */ observer,
+            )
+        }
+        // Read after registering, so a change between the read and the registration isn't lost.
+        trySend(isGrayscaleEnabled())
+
+        awaitClose { contentResolver.unregisterContentObserver(observer) }
+    }
+        .conflate()
+        // enableGrayscale() writes two settings, so one switch triggers onChange twice.
+        .distinctUntilChanged()
+
     override fun toggleGrayscale() {
         if (isGrayscaleEnabled()) {
             disableGrayscale()
@@ -63,5 +93,7 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
 
         private const val MONOCHROMACY = 0
         private const val DALTONIZER_MODE_UNSET = -1
+
+        private val GRAYSCALE_SETTING_NAME_LIST = listOf(DALTONIZER_ENABLED, DALTONIZER)
     }
 }

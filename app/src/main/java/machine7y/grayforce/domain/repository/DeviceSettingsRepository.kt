@@ -1,5 +1,7 @@
 package machine7y.grayforce.domain.repository
 
+import kotlinx.coroutines.flow.Flow
+
 interface DeviceSettingsRepository {
 
     fun hasWriteSecureSettingsPermission(): Boolean
@@ -9,6 +11,8 @@ interface DeviceSettingsRepository {
     fun disableGrayscale()
 
     fun isGrayscaleEnabled(): Boolean
+
+    fun grayscaleEnabledFlow(): Flow<Boolean>
 
     fun toggleGrayscale()
 }

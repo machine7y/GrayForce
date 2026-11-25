@@ -7,7 +7,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import javax.inject.Inject
@@ -20,52 +22,54 @@ class MainTileService : TileService() {
     @Inject
     lateinit var switchGrayscaleUseCase: SwitchGrayscaleUseCase
 
-    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    // Separate scope, so onStopListening cancels only the subscription and not a switch in progress.
+    private val listeningScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val switchMutex = Mutex()
 
     override fun onTileAdded() {
         deviceSettingsRepository.disableGrayscale()
-        updateTile()
     }
 
     override fun onStartListening() {
-        updateTile()
+        listeningScope.launch {
+            deviceSettingsRepository.grayscaleEnabledFlow().collect(::renderTile)
+        }
+    }
+
+    override fun onStopListening() {
+        listeningScope.coroutineContext.cancelChildren()
     }
 
     override fun onClick() {
-        if (!deviceSettingsRepository.hasWriteSecureSettingsPermission()) {
-            updateTile()
-            return
-        }
+        // The tile isn't updated here: the grayscale flow renders it once the setting has actually changed.
+        // onClick runs on the main thread, so tryLock drops a second tap while a switch is in progress.
+        if (!deviceSettingsRepository.hasWriteSecureSettingsPermission() || !switchMutex.tryLock()) return
 
-        coroutineScope.launch {
-            switchGrayscaleUseCase()
+        serviceScope.launch {
+            try {
+                switchGrayscaleUseCase()
+            } finally {
+                switchMutex.unlock()
+            }
         }
-        forceUpdateTile()
     }
 
     override fun onDestroy() {
-        coroutineScope.cancel()
+        listeningScope.cancel()
+        serviceScope.cancel()
         super.onDestroy()
     }
 
-    private fun updateTile() {
-        val hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission()
-        val isGrayscaleEnabled = deviceSettingsRepository.isGrayscaleEnabled()
+    private fun renderTile(isGrayscaleEnabled: Boolean) {
+        val tile = qsTile ?: return
 
-        qsTile.state = if (hasWriteSecureSettingsPermission && isGrayscaleEnabled) {
+        tile.state = if (deviceSettingsRepository.hasWriteSecureSettingsPermission() && isGrayscaleEnabled) {
             Tile.STATE_ACTIVE
         } else {
             Tile.STATE_INACTIVE
         }
-        qsTile.updateTile()
-    }
-
-    private fun forceUpdateTile() {
-        qsTile.state = if (qsTile.state == Tile.STATE_INACTIVE) {
-            Tile.STATE_ACTIVE
-        } else {
-            Tile.STATE_INACTIVE
-        }
-        qsTile.updateTile()
+        tile.updateTile()
     }
 }

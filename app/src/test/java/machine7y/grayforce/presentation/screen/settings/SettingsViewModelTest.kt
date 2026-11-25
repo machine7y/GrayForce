@@ -3,13 +3,12 @@ package machine7y.grayforce.presentation.screen.settings
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.coJustRun
-import io.mockk.coVerifyOrder
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import machine7y.grayforce.MainDispatcherRule
-import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.FakeSettingsRepository
 import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
@@ -26,7 +25,6 @@ class SettingsViewModelTest {
     private val deviceSettingsRepository = mockk<DeviceSettingsRepository>()
     private val switchGrayscaleUseCase = mockk<SwitchGrayscaleUseCase>()
     private val scheduleGrayscaleAlarmIfNeededUseCase = mockk<ScheduleGrayscaleAlarmIfNeededUseCase>()
-    private val mainTileProvider = mockk<MainTileProvider>()
 
     @Test
     fun `init shows device flags and stored settings`() = runTest {
@@ -167,18 +165,14 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `switch grayscale click switches grayscale before requesting tile update`() = runTest {
+    fun `switch grayscale click switches grayscale`() = runTest {
         stubDeviceFlags()
         coJustRun { switchGrayscaleUseCase() }
-        coJustRun { mainTileProvider.requestUpdate() }
         val viewModel = createSettingsViewModel()
 
         viewModel.onEvent(SettingsEvent.SwitchGrayscaleClicked)
 
-        coVerifyOrder {
-            switchGrayscaleUseCase()
-            mainTileProvider.requestUpdate()
-        }
+        coVerify(exactly = 1) { switchGrayscaleUseCase() }
     }
 
     private fun stubDeviceFlags(
@@ -196,6 +190,5 @@ class SettingsViewModelTest {
         settingsRepository = settingsRepository,
         switchGrayscaleUseCase = switchGrayscaleUseCase,
         scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
-        mainTileProvider = mainTileProvider,
     )
 }

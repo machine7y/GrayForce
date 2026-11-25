@@ -1,7 +1,6 @@
 package machine7y.grayforce.presentation.screen.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
-import machine7y.grayforce.core.provider.MainTileProvider
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
 import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
@@ -18,7 +17,6 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val switchGrayscaleUseCase: SwitchGrayscaleUseCase,
     private val scheduleGrayscaleAlarmIfNeededUseCase: ScheduleGrayscaleAlarmIfNeededUseCase,
-    private val mainTileProvider: MainTileProvider,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
         hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
@@ -63,10 +61,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun switchGrayscale() {
-        launch {
-            switchGrayscaleUseCase()
-            mainTileProvider.requestUpdate()
-        }
+        launch { switchGrayscaleUseCase() }
     }
 
     private fun changeDelayBy(step: Float) {
