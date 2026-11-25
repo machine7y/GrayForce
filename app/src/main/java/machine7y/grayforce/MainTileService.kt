@@ -6,6 +6,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.GrayscaleSwitchRepository
@@ -40,6 +41,11 @@ class MainTileService : TileService() {
             grayscaleSwitchRepository.switchGrayscale()
         }
         forceUpdateTile()
+    }
+
+    override fun onDestroy() {
+        coroutineScope.cancel()
+        super.onDestroy()
     }
 
     private fun updateTile() {
