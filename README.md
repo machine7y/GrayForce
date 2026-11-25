@@ -6,6 +6,14 @@ Before the first use, the app needs one special permission. Android doesn't let 
 
 The app is available in English, Russian and Ukrainian. The same setup instructions are shown in the app until the permission is granted.
 
+<p align="center">
+  <img src="docs/screenshots/settings_light.jpg" alt="GrayForce settings screen, light theme" width="240">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/settings_dark.jpg" alt="GrayForce settings screen, dark theme" width="240">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/quick_settings_tile.jpg" alt="Grayscale tile in Quick Settings" width="240">
+</p>
+
 ## Is it safe?
 
 Grayscale is a hidden Android setting: **Developer options → Simulate color space → Monochromacy**. Apps can change it only with the `WRITE_SECURE_SETTINGS` permission. Technically, this permission allows changing other protected settings too, but GrayForce changes only this one. The source code in this repository is open, so anyone can check it.
@@ -176,6 +184,61 @@ adb shell "dumpsys package machine7y.grayforce | grep WRITE_SECURE_SETTINGS"
 ```
 
 The output should contain `android.permission.WRITE_SECURE_SETTINGS: granted=true`.
+
+## For developers
+
+### Tech stack
+
+- **Language:** Kotlin, coroutines and Flow
+- **UI:** Jetpack Compose, Material 3, light and dark themes
+- **DI:** Hilt (KSP)
+- **Storage:** Jetpack DataStore (Preferences)
+- **Tests:** JUnit 4, MockK, Truth, kotlinx-coroutines-test
+- **Build:** Gradle Kotlin DSL, version catalog; `minSdk` 26, `targetSdk` 37
+
+### Architecture
+
+A single `:app` module split into layers by package:
+
+```text
+presentation ──► domain ◄── data
+     │                        │
+     └──────► core ◄──────────┘
+```
+
+- **`domain`** holds interfaces only: `SettingsRepository`, `DeviceSettingsRepository`, `GrayscaleSwitchRepository`
+  and `AlarmScheduler`. It has no Android dependencies.
+- **`data`** implements them: DataStore for user settings, `Settings.Secure` for the grayscale flag, `AlarmManager`
+  for scheduling. Hilt modules in `data/di` bind each implementation to its interface.
+- **`presentation`** is MVVM with a unidirectional data flow. `BaseViewModel` exposes an immutable `State` as a
+  `StateFlow`, takes user actions as `Event`s through a single `onEvent()`, and emits one-off `Label`s through a
+  `SharedFlow`. It also keeps a private `InternalState` that the UI never sees.
+- **`core`** holds code shared by all layers, such as the tile update provider and OS version checks.
+
+The Quick Settings tile (`MainTileService`) and the alarm receiver (`AlertReceiver`) are Android entry points. They
+get the same repositories from Hilt, so the screen, the tile and the alarm all go through one piece of switching
+logic.
+
+### Key Android APIs
+
+- **`Settings.Secure` + `WRITE_SECURE_SETTINGS`:** grayscale is toggled by writing the system daltonizer settings
+  (see [How it works](#how-it-works)). The permission is granted once over ADB.
+- **`TileService`:** an active Quick Settings tile (`ACTIVE_TILE`). The app asks the system to refresh it with
+  `TileService.requestListeningState()` when grayscale is changed from the screen or by an alarm.
+- **`AlarmManager` exact alarms:** when grayscale is turned off and GrayForce is on, an exact alarm is set with
+  `setExactAndAllowWhileIdle()`, so it fires on time even in Doze. On Android 12+ `SCHEDULE_EXACT_ALARM` can be
+  denied: the screen then shows a warning with a button that opens the system settings page for it, and the app falls
+  back to an inexact `setAndAllowWhileIdle()`.
+- **`BroadcastReceiver.goAsync()`:** `AlertReceiver` reads DataStore in a coroutine, so it calls `goAsync()` to keep
+  the broadcast alive until the work is done.
+
+### Tests
+
+Local unit tests in `app/src/test` cover the switching logic, the settings `ViewModel` and the utilities:
+
+```
+./gradlew test
+```
 
 ## Building from source
 
