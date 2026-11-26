@@ -1,5 +1,7 @@
 # GrayForce
 
+[![CI](https://github.com/machine7y/GrayForce/actions/workflows/ci.yml/badge.svg)](https://github.com/machine7y/GrayForce/actions/workflows/ci.yml)
+
 GrayForce keeps your Android screen in grayscale. If you turn colors back on, the app switches to grayscale again after the time you choose.
 
 Before the first use, the app needs one special permission. Android doesn't let you grant it in the phone's settings: it's given once, from a computer, over a USB cable. No root is needed, and you'll need the computer only this one time.
@@ -240,6 +242,8 @@ Local unit tests in `app/src/test` cover the switching logic, the settings `View
 ```
 ./gradlew test
 ```
+
+GitHub Actions runs `./gradlew test lint` on every push to `master` and on pull requests (see `.github/workflows/ci.yml`).
 
 ## Building from source
 
