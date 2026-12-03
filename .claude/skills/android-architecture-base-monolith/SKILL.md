@@ -212,6 +212,25 @@ than one layer. `core/provider/XxxProvider` declares the interface.
 `XxxProviderImpl` is a class with `@Inject constructor`, bound with
 `@Binds fun bindXxxProvider(impl: XxxProviderImpl): XxxProvider`.
 
+## Dependencies between classes of one role
+
+| Class | May depend on another class of its role |
+|---|---|
+| Use case | yes |
+| Repository | yes, but avoid it: combine the repositories in a use case instead |
+| Source | no |
+
+A source doesn't depend on another source: neither on its interface nor on its implementation,
+injected directly or wrapped in `Lazy` or `Provider`.
+
+Check from the project root, with `app_package` replaced. Every printed line is a violation, unless
+its type is a library class rather than a project source:
+
+```bash
+src=app/src/main/java/app_package
+grep -rnE 'val [[:alnum:]_]+: .*Source(Impl)?([^[:alnum:]_]|$)' --include='*Source*.kt' $src
+```
+
 ## Android version checks
 
 Code in every layer checks the Android version only through `core/utils/OsVersion`, never through
