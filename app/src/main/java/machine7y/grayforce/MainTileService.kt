@@ -9,9 +9,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
-import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
+import machine7y.grayforce.presentation.tile.GrayscaleTileStateHolder
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -20,13 +19,9 @@ class MainTileService : TileService() {
     @Inject
     lateinit var deviceSettingsRepository: DeviceSettingsRepository
     @Inject
-    lateinit var switchGrayscaleUseCase: SwitchGrayscaleUseCase
+    lateinit var grayscaleTileStateHolder: GrayscaleTileStateHolder
 
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
-    // Separate scope, so onStopListening cancels only the subscription and not a switch in progress.
     private val listeningScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val switchMutex = Mutex()
 
     override fun onTileAdded() {
         deviceSettingsRepository.disableGrayscale()
@@ -34,7 +29,7 @@ class MainTileService : TileService() {
 
     override fun onStartListening() {
         listeningScope.launch {
-            deviceSettingsRepository.grayscaleEnabledFlow().collect(::renderTile)
+            grayscaleTileStateHolder.tileActiveFlow().collect(::renderTile)
         }
     }
 
@@ -43,33 +38,19 @@ class MainTileService : TileService() {
     }
 
     override fun onClick() {
-        // The tile isn't updated here: the grayscale flow renders it once the setting has actually changed.
-        // onClick runs on the main thread, so tryLock drops a second tap while a switch is in progress.
-        if (!deviceSettingsRepository.hasWriteSecureSettingsPermission() || !switchMutex.tryLock()) return
-
-        serviceScope.launch {
-            try {
-                switchGrayscaleUseCase()
-            } finally {
-                switchMutex.unlock()
-            }
-        }
+        // The switch runs in the holder, so closing the panel or destroying this service doesn't cancel it.
+        grayscaleTileStateHolder.onClick()
     }
 
     override fun onDestroy() {
         listeningScope.cancel()
-        serviceScope.cancel()
         super.onDestroy()
     }
 
-    private fun renderTile(isGrayscaleEnabled: Boolean) {
+    private fun renderTile(isActive: Boolean) {
         val tile = qsTile ?: return
 
-        tile.state = if (deviceSettingsRepository.hasWriteSecureSettingsPermission() && isGrayscaleEnabled) {
-            Tile.STATE_ACTIVE
-        } else {
-            Tile.STATE_INACTIVE
-        }
+        tile.state = if (isActive) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.updateTile()
     }
 }
