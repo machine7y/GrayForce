@@ -25,7 +25,6 @@ class SettingsViewModel @Inject constructor(
     backgroundWorkRepository: BackgroundWorkRepository,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
-        hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
         canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
         deviceVendor = backgroundWorkRepository.deviceVendor(),
     ),
@@ -63,12 +62,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun onResumed() {
-        updateUiState {
-            copy(
-                hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
-                canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
-            )
-        }
+        updateUiState { copy(canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms()) }
         launch { restoreGrayscaleAlarmUseCase() }
         launch {
             val isAttentionNeeded = isBackgroundWorkAttentionNeededUseCase()

@@ -8,7 +8,6 @@ import machine7y.grayforce.presentation.utils.DelayScale
 import kotlin.math.roundToInt
 
 data class SettingsState(
-    val hasWriteSecureSettingsPermission: Boolean,
     val canScheduleExactAlarms: Boolean,
     val deviceVendor: DeviceVendor,
     val isGrayForceEnabled: Boolean = DEFAULT_GRAY_FORCE_ENABLED,

@@ -1,6 +1,5 @@
 package machine7y.grayforce.presentation.screen.settings
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -31,8 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.Clipboard
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -50,7 +47,6 @@ import machine7y.grayforce.presentation.compose.effect.OnResumeEffect
 import machine7y.grayforce.presentation.theme.Theme
 import machine7y.grayforce.presentation.theme.appColorScheme
 import machine7y.grayforce.presentation.utils.DelayScale
-import machine7y.grayforce.presentation.utils.copyToClipboard
 import machine7y.grayforce.presentation.utils.toDurationString
 
 @Composable
@@ -76,16 +72,7 @@ private fun SettingsScreenContent(
     onEvent: (SettingsEvent) -> Unit,
     onBackgroundWorkInfoClick: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val clipboard: Clipboard = LocalClipboard.current
     val githubLink = stringResource(R.string.github_link)
-    val copiedMessageFormat = stringResource(R.string.copied_format)
-
-    val onCommandClicked: suspend (String) -> Unit = {
-        val message = String.format(copiedMessageFormat, it)
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-        clipboard.copyToClipboard(it)
-    }
 
     Scaffold(
         modifier = Modifier
@@ -106,27 +93,17 @@ private fun SettingsScreenContent(
                     )
                 },
             )
-            if (state.hasWriteSecureSettingsPermission) {
-                Settings(
-                    state = state,
-                    onEvent = onEvent,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .padding(
-                            horizontal = dimensionResource(R.dimen.content_padding_horizontal),
-                            vertical = dimensionResource(R.dimen.content_padding_vertical),
-                        ),
-                )
-            } else {
-                InstallationInstructions(
-                    onCommandClicked = onCommandClicked,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = dimensionResource(R.dimen.content_padding_horizontal))
-                        .verticalScroll(rememberScrollState()),
-                )
-            }
+            Settings(
+                state = state,
+                onEvent = onEvent,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.content_padding_horizontal),
+                        vertical = dimensionResource(R.dimen.content_padding_vertical),
+                    ),
+            )
             ClickableText(
                 text = githubLink,
                 linkList = listOf(githubLink),
@@ -310,7 +287,6 @@ private fun SettingsScreenPreview() {
     Theme {
         SettingsScreenContent(
             state = SettingsState(
-                hasWriteSecureSettingsPermission = true,
                 canScheduleExactAlarms = false,
                 deviceVendor = DeviceVendor.HUAWEI,
             ),

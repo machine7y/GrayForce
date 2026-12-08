@@ -34,8 +34,8 @@ class SettingsViewModelTest {
     private val isBackgroundWorkAttentionNeededUseCase = mockk<IsBackgroundWorkAttentionNeededUseCase>()
 
     @Test
-    fun `init shows device flags, vendor and stored settings`() = runTest {
-        stubDeviceFlags(hasWriteSecureSettingsPermission = true, canScheduleExactAlarms = false)
+    fun `init shows exact alarm flag, vendor and stored settings`() = runTest {
+        stubDeviceFlags(canScheduleExactAlarms = false)
         every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.XIAOMI
         val settingsRepository = FakeSettingsRepository(delay = 120, isGrayForceEnabled = true)
 
@@ -43,7 +43,6 @@ class SettingsViewModelTest {
 
         assertThat(viewModel.state).isEqualTo(
             SettingsState(
-                hasWriteSecureSettingsPermission = true,
                 canScheduleExactAlarms = false,
                 deviceVendor = DeviceVendor.XIAOMI,
                 isGrayForceEnabled = true,
@@ -74,8 +73,7 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `resumed refreshes device flags`() = runTest {
-        every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returnsMany listOf(false, true)
+    fun `resumed refreshes exact alarm flag`() = runTest {
         every { deviceSettingsRepository.canScheduleExactAlarms() } returnsMany listOf(false, true)
         every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.OTHER
         stubResumeUseCases()
@@ -83,7 +81,6 @@ class SettingsViewModelTest {
 
         viewModel.onEvent(SettingsEvent.Resumed)
 
-        assertThat(viewModel.state.hasWriteSecureSettingsPermission).isTrue()
         assertThat(viewModel.state.canScheduleExactAlarms).isTrue()
     }
 
@@ -213,11 +210,7 @@ class SettingsViewModelTest {
         coEvery { isBackgroundWorkAttentionNeededUseCase() } returns isBackgroundWorkAttentionNeeded
     }
 
-    private fun stubDeviceFlags(
-        hasWriteSecureSettingsPermission: Boolean = true,
-        canScheduleExactAlarms: Boolean = true,
-    ) {
-        every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returns hasWriteSecureSettingsPermission
+    private fun stubDeviceFlags(canScheduleExactAlarms: Boolean = true) {
         every { deviceSettingsRepository.canScheduleExactAlarms() } returns canScheduleExactAlarms
         every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.OTHER
     }

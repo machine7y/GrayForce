@@ -1,4 +1,4 @@
-package machine7y.grayforce.presentation.screen.settings
+package machine7y.grayforce.presentation.screen.installation
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
