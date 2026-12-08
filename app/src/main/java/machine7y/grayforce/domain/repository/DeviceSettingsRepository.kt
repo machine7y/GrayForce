@@ -8,6 +8,8 @@ interface DeviceSettingsRepository {
 
     fun canScheduleExactAlarms(): Boolean
 
+    fun enableGrayscale()
+
     fun disableGrayscale()
 
     fun isGrayscaleEnabled(): Boolean

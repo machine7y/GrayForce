@@ -9,7 +9,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
+import machine7y.grayforce.core.di.ApplicationScope
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
+import machine7y.grayforce.domain.usecase.RestoreGrayscaleAlarmUseCase
 import machine7y.grayforce.presentation.tile.GrayscaleTileStateHolder
 import javax.inject.Inject
 
@@ -20,6 +22,11 @@ class MainTileService : TileService() {
     lateinit var deviceSettingsRepository: DeviceSettingsRepository
     @Inject
     lateinit var grayscaleTileStateHolder: GrayscaleTileStateHolder
+    @Inject
+    lateinit var restoreGrayscaleAlarmUseCase: RestoreGrayscaleAlarmUseCase
+    @Inject
+    @ApplicationScope
+    lateinit var applicationScope: CoroutineScope
 
     private val listeningScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -28,6 +35,9 @@ class MainTileService : TileService() {
     }
 
     override fun onStartListening() {
+        // Opening the panel is a chance to catch up an alarm the system dropped. The application scope, so closing
+        // the panel doesn't cancel it.
+        applicationScope.launch { restoreGrayscaleAlarmUseCase() }
         listeningScope.launch {
             grayscaleTileStateHolder.tileActiveFlow().collect(::renderTile)
         }

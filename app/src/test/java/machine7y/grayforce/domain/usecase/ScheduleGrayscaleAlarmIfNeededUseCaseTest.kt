@@ -1,5 +1,6 @@
 package machine7y.grayforce.domain.usecase
 
+import com.google.common.truth.Truth.assertThat
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
@@ -16,13 +17,15 @@ class ScheduleGrayscaleAlarmIfNeededUseCaseTest {
     private val alarmScheduler = mockk<AlarmScheduler>()
 
     @Test
-    fun `invoke schedules alarm with delay in millis when grayscale is off and GrayForce is on`() = runTest {
+    fun `invoke stores and schedules alarm after delay from now when grayscale is off and GrayForce is on`() = runTest {
         stubDevice(isGrayscaleEnabled = false)
-        val useCase = createUseCase(FakeSettingsRepository(delay = 45, isGrayForceEnabled = true))
+        val settingsRepository = FakeSettingsRepository(delay = 45, isGrayForceEnabled = true)
+        val useCase = createUseCase(settingsRepository)
 
         useCase()
 
-        verify(exactly = 1) { alarmScheduler.scheduleAlarm(45_000L) }
+        assertThat(settingsRepository.alarmTriggerTimeMillis).isEqualTo(NOW_MILLIS + 45_000L)
+        verify(exactly = 1) { alarmScheduler.scheduleAlarm(NOW_MILLIS + 45_000L) }
         verify(exactly = 0) { deviceSettingsRepository.toggleGrayscale() }
     }
 
@@ -60,6 +63,7 @@ class ScheduleGrayscaleAlarmIfNeededUseCaseTest {
         scheduleGrayscaleAlarmUseCase = ScheduleGrayscaleAlarmUseCase(
             settingsRepository = settingsRepository,
             alarmScheduler = alarmScheduler,
+            clock = createFixedClock(),
         ),
     )
 }

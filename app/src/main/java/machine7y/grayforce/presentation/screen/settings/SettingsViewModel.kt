@@ -3,6 +3,7 @@ package machine7y.grayforce.presentation.screen.settings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
+import machine7y.grayforce.domain.usecase.RestoreGrayscaleAlarmUseCase
 import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
@@ -17,6 +18,7 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val switchGrayscaleUseCase: SwitchGrayscaleUseCase,
     private val scheduleGrayscaleAlarmIfNeededUseCase: ScheduleGrayscaleAlarmIfNeededUseCase,
+    private val restoreGrayscaleAlarmUseCase: RestoreGrayscaleAlarmUseCase,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
         hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
@@ -47,17 +49,22 @@ class SettingsViewModel @Inject constructor(
         when (event) {
             is SettingsEvent.DelaySliderValueChanged -> updateUiState { copy(delaySliderValue = event.value) }
             is SettingsEvent.GrayForceCheckedChanged -> setGrayForceEnabled(event.isChecked)
-            SettingsEvent.Resumed -> updateUiState {
-                copy(
-                    hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
-                    canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
-                )
-            }
+            SettingsEvent.Resumed -> onResumed()
             SettingsEvent.DelaySliderValueChangeFinished -> saveDelay()
             SettingsEvent.DelayDecreaseClicked -> changeDelayBy(-DELAY_BUTTON_STEP)
             SettingsEvent.DelayIncreaseClicked -> changeDelayBy(DELAY_BUTTON_STEP)
             SettingsEvent.SwitchGrayscaleClicked -> switchGrayscale()
         }
+    }
+
+    private fun onResumed() {
+        updateUiState {
+            copy(
+                hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
+                canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
+            )
+        }
+        launch { restoreGrayscaleAlarmUseCase() }
     }
 
     private fun switchGrayscale() {

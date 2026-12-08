@@ -8,16 +8,19 @@ import machine7y.grayforce.domain.DEFAULT_GRAY_FORCE_ENABLED
 class FakeSettingsRepository(
     delay: Int = DEFAULT_DELAY,
     isGrayForceEnabled: Boolean = DEFAULT_GRAY_FORCE_ENABLED,
+    alarmTriggerTimeMillis: Long? = null,
 ) : SettingsRepository {
 
     private val delayStateFlow = MutableStateFlow(delay)
     private val grayForceEnabledStateFlow = MutableStateFlow(isGrayForceEnabled)
+    private val alarmTriggerTimeStateFlow = MutableStateFlow(alarmTriggerTimeMillis)
 
     /** Every value passed to [setDelay], in call order. */
     val savedDelayList = mutableListOf<Int>()
 
     val delay: Int get() = delayStateFlow.value
     val isGrayForceEnabled: Boolean get() = grayForceEnabledStateFlow.value
+    val alarmTriggerTimeMillis: Long? get() = alarmTriggerTimeStateFlow.value
 
     override suspend fun setDelay(newDelay: Int) {
         savedDelayList += newDelay
@@ -31,4 +34,14 @@ class FakeSettingsRepository(
     }
 
     override fun grayForceEnabledFlow(): Flow<Boolean> = grayForceEnabledStateFlow
+
+    override suspend fun setAlarmTriggerTime(triggerTimeMillis: Long) {
+        alarmTriggerTimeStateFlow.value = triggerTimeMillis
+    }
+
+    override suspend fun clearAlarmTriggerTime() {
+        alarmTriggerTimeStateFlow.value = null
+    }
+
+    override fun alarmTriggerTimeFlow(): Flow<Long?> = alarmTriggerTimeStateFlow
 }

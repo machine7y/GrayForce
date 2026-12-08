@@ -33,6 +33,13 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
     override fun canScheduleExactAlarms(): Boolean =
         !OsVersion.atLeastS() || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
+    override fun enableGrayscale() {
+        val resolver = contentResolver
+
+        Settings.Secure.putInt(resolver, DALTONIZER, MONOCHROMACY)
+        Settings.Secure.putInt(resolver, DALTONIZER_ENABLED, SETTING_ON)
+    }
+
     override fun disableGrayscale() {
         Settings.Secure.putInt(contentResolver, DALTONIZER_ENABLED, SETTING_OFF)
     }
@@ -74,13 +81,6 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         } else {
             enableGrayscale()
         }
-    }
-
-    private fun enableGrayscale() {
-        val resolver = contentResolver
-
-        Settings.Secure.putInt(resolver, DALTONIZER, MONOCHROMACY)
-        Settings.Secure.putInt(resolver, DALTONIZER_ENABLED, SETTING_ON)
     }
 
     companion object {

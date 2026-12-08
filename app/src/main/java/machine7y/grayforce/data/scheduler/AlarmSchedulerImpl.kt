@@ -15,7 +15,7 @@ class AlarmSchedulerImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : AlarmScheduler {
 
-    override fun scheduleAlarm(delayMillis: Long) {
+    override fun scheduleAlarm(triggerTimeMillis: Long) {
         val alarmManager = context.getSystemService(AlarmManager::class.java)
         val intent = Intent(context, AlertReceiver::class.java)
         val pendingIntent = PendingIntent.getBroadcast(
@@ -24,13 +24,12 @@ class AlarmSchedulerImpl @Inject constructor(
             /* intent = */ intent,
             /* flags = */ PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val triggerAt = System.currentTimeMillis() + delayMillis
 
         try {
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTimeMillis, pendingIntent)
         } catch (_: SecurityException) {
             // Exact alarm permission was revoked (Android 12+): fall back to an inexact alarm that may fire later.
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTimeMillis, pendingIntent)
         }
     }
 }

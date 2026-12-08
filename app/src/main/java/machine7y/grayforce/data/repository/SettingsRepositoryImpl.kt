@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +20,7 @@ private const val STORE_NAME = "settings"
 
 private val delayKey = intPreferencesKey("delay_key")
 private val grayForceEnabledKey = booleanPreferencesKey("gray_force_enabled_key")
+private val alarmTriggerTimeKey = longPreferencesKey("alarm_trigger_time_key")
 
 @Singleton
 class SettingsRepositoryImpl @Inject constructor(
@@ -49,5 +51,25 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun grayForceEnabledFlow(): Flow<Boolean> = context.dataStore.data.map { preferences ->
         preferences[grayForceEnabledKey] ?: DEFAULT_GRAY_FORCE_ENABLED
+    }
+
+    override suspend fun setAlarmTriggerTime(triggerTimeMillis: Long) {
+        context.dataStore.updateData {
+            it.toMutablePreferences().also { preferences ->
+                preferences[alarmTriggerTimeKey] = triggerTimeMillis
+            }
+        }
+    }
+
+    override suspend fun clearAlarmTriggerTime() {
+        context.dataStore.updateData {
+            it.toMutablePreferences().also { preferences ->
+                preferences.remove(alarmTriggerTimeKey)
+            }
+        }
+    }
+
+    override fun alarmTriggerTimeFlow(): Flow<Long?> = context.dataStore.data.map { preferences ->
+        preferences[alarmTriggerTimeKey]
     }
 }

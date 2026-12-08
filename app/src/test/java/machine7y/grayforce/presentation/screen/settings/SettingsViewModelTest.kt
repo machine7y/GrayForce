@@ -11,6 +11,7 @@ import kotlinx.coroutines.test.runTest
 import machine7y.grayforce.MainDispatcherRule
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.FakeSettingsRepository
+import machine7y.grayforce.domain.usecase.RestoreGrayscaleAlarmUseCase
 import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import org.junit.Rule
@@ -25,6 +26,7 @@ class SettingsViewModelTest {
     private val deviceSettingsRepository = mockk<DeviceSettingsRepository>()
     private val switchGrayscaleUseCase = mockk<SwitchGrayscaleUseCase>()
     private val scheduleGrayscaleAlarmIfNeededUseCase = mockk<ScheduleGrayscaleAlarmIfNeededUseCase>()
+    private val restoreGrayscaleAlarmUseCase = mockk<RestoreGrayscaleAlarmUseCase>()
 
     @Test
     fun `init shows device flags and stored settings`() = runTest {
@@ -68,12 +70,24 @@ class SettingsViewModelTest {
     fun `resumed refreshes device flags`() = runTest {
         every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returnsMany listOf(false, true)
         every { deviceSettingsRepository.canScheduleExactAlarms() } returnsMany listOf(false, true)
+        coJustRun { restoreGrayscaleAlarmUseCase() }
         val viewModel = createSettingsViewModel()
 
         viewModel.onEvent(SettingsEvent.Resumed)
 
         assertThat(viewModel.state.hasWriteSecureSettingsPermission).isTrue()
         assertThat(viewModel.state.canScheduleExactAlarms).isTrue()
+    }
+
+    @Test
+    fun `resumed restores grayscale alarm`() = runTest {
+        stubDeviceFlags()
+        coJustRun { restoreGrayscaleAlarmUseCase() }
+        val viewModel = createSettingsViewModel()
+
+        viewModel.onEvent(SettingsEvent.Resumed)
+
+        coVerify(exactly = 1) { restoreGrayscaleAlarmUseCase() }
     }
 
     @Test
@@ -190,5 +204,6 @@ class SettingsViewModelTest {
         settingsRepository = settingsRepository,
         switchGrayscaleUseCase = switchGrayscaleUseCase,
         scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
+        restoreGrayscaleAlarmUseCase = restoreGrayscaleAlarmUseCase,
     )
 }

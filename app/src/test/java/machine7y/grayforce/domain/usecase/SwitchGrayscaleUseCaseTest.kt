@@ -29,7 +29,7 @@ class SwitchGrayscaleUseCaseTest {
         useCase()
 
         verifyOrder {
-            alarmScheduler.scheduleAlarm(90_000L)
+            alarmScheduler.scheduleAlarm(NOW_MILLIS + 90_000L)
             deviceSettingsRepository.toggleGrayscale()
         }
     }
@@ -97,6 +97,7 @@ class SwitchGrayscaleUseCaseTest {
         scheduleGrayscaleAlarmUseCase = ScheduleGrayscaleAlarmUseCase(
             settingsRepository = settingsRepository,
             alarmScheduler = alarmScheduler,
+            clock = createFixedClock(),
         ),
     )
 }
