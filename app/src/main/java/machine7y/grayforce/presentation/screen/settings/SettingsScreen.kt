@@ -2,7 +2,6 @@ package machine7y.grayforce.presentation.screen.settings
 
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +27,6 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -44,10 +42,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import machine7y.grayforce.R
+import machine7y.grayforce.presentation.compose.component.AppTopBar
 import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.compose.component.DebouncedIconButton
 import machine7y.grayforce.presentation.compose.effect.OnResumeEffect
-import machine7y.grayforce.presentation.compose.modifier.bottomShadow
 import machine7y.grayforce.presentation.theme.Theme
 import machine7y.grayforce.presentation.theme.appColorScheme
 import machine7y.grayforce.presentation.utils.DelayScale
@@ -55,7 +53,10 @@ import machine7y.grayforce.presentation.utils.copyToClipboard
 import machine7y.grayforce.presentation.utils.toDurationString
 
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(
+    onBackgroundWorkInfoClick: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
     OnResumeEffect {
@@ -64,6 +65,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     SettingsScreenContent(
         state = state,
         onEvent = viewModel::onEvent,
+        onBackgroundWorkInfoClick = onBackgroundWorkInfoClick,
     )
 }
 
@@ -71,6 +73,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
 private fun SettingsScreenContent(
     state: SettingsState,
     onEvent: (SettingsEvent) -> Unit,
+    onBackgroundWorkInfoClick: () -> Unit,
 ) {
     val context = LocalContext.current
     val clipboard: Clipboard = LocalClipboard.current
@@ -93,23 +96,15 @@ private fun SettingsScreenContent(
                 .padding(innerPadding)
                 .fillMaxSize(),
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .bottomShadow(
-                        height = dimensionResource(R.dimen.top_bar_shadow_height),
-                        color = MaterialTheme.appColorScheme.shadow,
+            AppTopBar(
+                title = stringResource(R.string.app_name),
+                action = {
+                    BackgroundWorkInfoButton(
+                        isAttentionNeeded = state.isBackgroundWorkAttentionNeeded,
+                        onClick = onBackgroundWorkInfoClick,
                     )
-                    .height(TopAppBarDefaults.TopAppBarExpandedHeight),
-            ) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .align(Alignment.Center),
-                )
-            }
+                },
+            )
             if (state.hasWriteSecureSettingsPermission) {
                 Settings(
                     state = state,
@@ -308,6 +303,7 @@ private fun SettingsScreenPreview() {
                 canScheduleExactAlarms = false,
             ),
             onEvent = {},
+            onBackgroundWorkInfoClick = {},
         )
     }
 }

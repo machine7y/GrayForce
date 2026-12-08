@@ -9,11 +9,13 @@ class FakeSettingsRepository(
     delay: Int = DEFAULT_DELAY,
     isGrayForceEnabled: Boolean = DEFAULT_GRAY_FORCE_ENABLED,
     alarmTriggerTimeMillis: Long? = null,
+    isBackgroundWorkInfoViewed: Boolean = false,
 ) : SettingsRepository {
 
     private val delayStateFlow = MutableStateFlow(delay)
     private val grayForceEnabledStateFlow = MutableStateFlow(isGrayForceEnabled)
     private val alarmTriggerTimeStateFlow = MutableStateFlow(alarmTriggerTimeMillis)
+    private val backgroundWorkInfoViewedStateFlow = MutableStateFlow(isBackgroundWorkInfoViewed)
 
     /** Every value passed to [setDelay], in call order. */
     val savedDelayList = mutableListOf<Int>()
@@ -21,6 +23,7 @@ class FakeSettingsRepository(
     val delay: Int get() = delayStateFlow.value
     val isGrayForceEnabled: Boolean get() = grayForceEnabledStateFlow.value
     val alarmTriggerTimeMillis: Long? get() = alarmTriggerTimeStateFlow.value
+    val isBackgroundWorkInfoViewed: Boolean get() = backgroundWorkInfoViewedStateFlow.value
 
     override suspend fun setDelay(newDelay: Int) {
         savedDelayList += newDelay
@@ -44,4 +47,10 @@ class FakeSettingsRepository(
     }
 
     override fun alarmTriggerTimeFlow(): Flow<Long?> = alarmTriggerTimeStateFlow
+
+    override suspend fun setBackgroundWorkInfoViewed() {
+        backgroundWorkInfoViewedStateFlow.value = true
+    }
+
+    override fun backgroundWorkInfoViewedFlow(): Flow<Boolean> = backgroundWorkInfoViewedStateFlow
 }

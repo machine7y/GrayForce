@@ -21,6 +21,7 @@ private const val STORE_NAME = "settings"
 private val delayKey = intPreferencesKey("delay_key")
 private val grayForceEnabledKey = booleanPreferencesKey("gray_force_enabled_key")
 private val alarmTriggerTimeKey = longPreferencesKey("alarm_trigger_time_key")
+private val backgroundWorkInfoViewedKey = booleanPreferencesKey("background_work_info_viewed_key")
 
 @Singleton
 class SettingsRepositoryImpl @Inject constructor(
@@ -71,5 +72,17 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun alarmTriggerTimeFlow(): Flow<Long?> = context.dataStore.data.map { preferences ->
         preferences[alarmTriggerTimeKey]
+    }
+
+    override suspend fun setBackgroundWorkInfoViewed() {
+        context.dataStore.updateData {
+            it.toMutablePreferences().also { preferences ->
+                preferences[backgroundWorkInfoViewedKey] = true
+            }
+        }
+    }
+
+    override fun backgroundWorkInfoViewedFlow(): Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[backgroundWorkInfoViewedKey] ?: false
     }
 }

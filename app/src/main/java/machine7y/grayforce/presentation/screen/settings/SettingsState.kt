@@ -11,6 +11,7 @@ data class SettingsState(
     val canScheduleExactAlarms: Boolean,
     val isGrayForceEnabled: Boolean = DEFAULT_GRAY_FORCE_ENABLED,
     val delaySliderValue: Float = DelayScale.toIndex(DEFAULT_DELAY).toFloat(),
+    val isBackgroundWorkAttentionNeeded: Boolean = false,
 ) : BaseState {
 
     val delaySeconds: Int

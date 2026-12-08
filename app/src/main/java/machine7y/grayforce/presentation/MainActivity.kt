@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
-import machine7y.grayforce.presentation.screen.settings.SettingsScreen
+import machine7y.grayforce.presentation.navigation.AppNavigation
 import machine7y.grayforce.presentation.theme.Theme
 
 @AndroidEntryPoint
@@ -16,7 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Theme {
-                SettingsScreen()
+                AppNavigation()
             }
         }
     }

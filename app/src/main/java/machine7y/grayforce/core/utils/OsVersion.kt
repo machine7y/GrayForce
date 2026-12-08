@@ -13,6 +13,9 @@ object OsVersion {
         this.sdkInt = sdkInt
     }
 
+    @ChecksSdkIntAtLeast(api = VERSION_CODES.P)
+    fun atLeastP(): Boolean = requireSdkInt() >= VERSION_CODES.P
+
     @ChecksSdkIntAtLeast(api = VERSION_CODES.S)
     fun atLeastS(): Boolean = requireSdkInt() >= VERSION_CODES.S
 

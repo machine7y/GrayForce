@@ -11,6 +11,7 @@ import kotlinx.coroutines.test.runTest
 import machine7y.grayforce.MainDispatcherRule
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.FakeSettingsRepository
+import machine7y.grayforce.domain.usecase.IsBackgroundWorkAttentionNeededUseCase
 import machine7y.grayforce.domain.usecase.RestoreGrayscaleAlarmUseCase
 import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
@@ -27,6 +28,7 @@ class SettingsViewModelTest {
     private val switchGrayscaleUseCase = mockk<SwitchGrayscaleUseCase>()
     private val scheduleGrayscaleAlarmIfNeededUseCase = mockk<ScheduleGrayscaleAlarmIfNeededUseCase>()
     private val restoreGrayscaleAlarmUseCase = mockk<RestoreGrayscaleAlarmUseCase>()
+    private val isBackgroundWorkAttentionNeededUseCase = mockk<IsBackgroundWorkAttentionNeededUseCase>()
 
     @Test
     fun `init shows device flags and stored settings`() = runTest {
@@ -70,7 +72,7 @@ class SettingsViewModelTest {
     fun `resumed refreshes device flags`() = runTest {
         every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returnsMany listOf(false, true)
         every { deviceSettingsRepository.canScheduleExactAlarms() } returnsMany listOf(false, true)
-        coJustRun { restoreGrayscaleAlarmUseCase() }
+        stubResumeUseCases()
         val viewModel = createSettingsViewModel()
 
         viewModel.onEvent(SettingsEvent.Resumed)
@@ -82,12 +84,23 @@ class SettingsViewModelTest {
     @Test
     fun `resumed restores grayscale alarm`() = runTest {
         stubDeviceFlags()
-        coJustRun { restoreGrayscaleAlarmUseCase() }
+        stubResumeUseCases()
         val viewModel = createSettingsViewModel()
 
         viewModel.onEvent(SettingsEvent.Resumed)
 
         coVerify(exactly = 1) { restoreGrayscaleAlarmUseCase() }
+    }
+
+    @Test
+    fun `resumed shows background work attention from use case`() = runTest {
+        stubDeviceFlags()
+        stubResumeUseCases(isBackgroundWorkAttentionNeeded = true)
+        val viewModel = createSettingsViewModel()
+
+        viewModel.onEvent(SettingsEvent.Resumed)
+
+        assertThat(viewModel.state.isBackgroundWorkAttentionNeeded).isTrue()
     }
 
     @Test
@@ -189,6 +202,11 @@ class SettingsViewModelTest {
         coVerify(exactly = 1) { switchGrayscaleUseCase() }
     }
 
+    private fun stubResumeUseCases(isBackgroundWorkAttentionNeeded: Boolean = false) {
+        coJustRun { restoreGrayscaleAlarmUseCase() }
+        coEvery { isBackgroundWorkAttentionNeededUseCase() } returns isBackgroundWorkAttentionNeeded
+    }
+
     private fun stubDeviceFlags(
         hasWriteSecureSettingsPermission: Boolean = true,
         canScheduleExactAlarms: Boolean = true,
@@ -205,5 +223,6 @@ class SettingsViewModelTest {
         switchGrayscaleUseCase = switchGrayscaleUseCase,
         scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
         restoreGrayscaleAlarmUseCase = restoreGrayscaleAlarmUseCase,
+        isBackgroundWorkAttentionNeededUseCase = isBackgroundWorkAttentionNeededUseCase,
     )
 }

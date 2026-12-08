@@ -18,4 +18,8 @@ interface SettingsRepository {
 
     /** Trigger time of the pending alarm, wall-clock millis since the epoch; `null` when no alarm is pending. */
     fun alarmTriggerTimeFlow(): Flow<Long?>
+
+    suspend fun setBackgroundWorkInfoViewed()
+
+    fun backgroundWorkInfoViewedFlow(): Flow<Boolean>
 }

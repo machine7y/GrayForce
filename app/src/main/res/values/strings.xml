@@ -21,4 +21,34 @@
     <string name="instructions_done_body">Go back to GrayForce: the settings will appear instead of this text.\n\nNow you can turn off USB debugging and Developer options, and delete the downloaded files from the computer. The app will keep working. Turning off Developer options also turns grayscale off once, so just turn it on again in GrayForce.\n\nApp updates keep the permission. If you uninstall and install the app again, repeat the setup.</string>
     <string name="instructions_problems_title">Something went wrong?</string>
     <string name="instructions_problems_body">• The phone isn\'t in the list, or you see \"unauthorized\": unlock the phone, reconnect the cable and look for the \"Allow USB debugging?\" window on the phone. Try another cable or USB port: some cables can only charge.\n\n• Windows doesn\'t see a Samsung phone: install the Samsung USB Driver from Samsung\'s website.\n\n• \"adb is not recognized\" or \"command not found\": the black window or Terminal isn\'t opened in the folder with adb. Repeat the step where you open it.\n\n• \"SecurityException\" or \"GRANT_RUNTIME_PERMISSIONS\": your phone needs the extra option from Step 1, point 3. Turn it on and run the command again.</string>
+
+    <string name="back">Back</string>
+    <string name="settings_background_work_info">Background work</string>
+
+    <string name="background_work_title">Background work</string>
+    <string name="background_work_intro">To save battery, Android and some phone makers stop apps in the background. Then the timer can\'t switch to grayscale on time: it will do it only when you open the notification shade or GrayForce. Check the settings below so the timer fires on time.</string>
+    <string name="background_work_open_settings">Open settings</string>
+    <string name="background_work_open_app_info">Open app info</string>
+    <string name="background_work_exact_alarms_title">Alarms and reminders</string>
+    <string name="background_work_exact_alarms_passed">Allowed. The timer fires at the time you chose.</string>
+    <string name="background_work_exact_alarms_failed">Not allowed. Android may switch to grayscale much later than you chose. Allow \"Alarms and reminders\" for GrayForce.</string>
+    <string name="background_work_background_activity_title">Background activity</string>
+    <string name="background_work_background_activity_passed">Not restricted.</string>
+    <string name="background_work_background_activity_failed">Restricted. Android doesn\'t let the timer fire while GrayForce is in the background. In the app info, open Battery and choose \"Unrestricted\" or turn off the restriction.</string>
+    <string name="background_work_battery_optimization_title">Battery optimization</string>
+    <string name="background_work_battery_optimization_passed">Turned off for GrayForce.</string>
+    <string name="background_work_battery_optimization_failed">On. The phone may stop GrayForce to save battery. In the list, switch to all apps, find GrayForce and choose \"Don\'t optimize\" or \"Allow\".</string>
+    <string name="background_work_vendor_names_note">Menu names differ between phones and system versions. If you can\'t find an item, search for it in Settings.</string>
+    <string name="background_work_title_huawei">Huawei and Honor phones</string>
+    <string name="background_work_title_xiaomi">Xiaomi, Redmi and POCO phones</string>
+    <string name="background_work_title_samsung">Samsung phones</string>
+    <string name="background_work_title_oppo">OPPO, realme and OnePlus phones</string>
+    <string name="background_work_title_vivo">vivo and iQOO phones</string>
+    <string name="background_work_title_other">Other phones</string>
+    <string name="background_work_steps_huawei">1. Settings → Battery → App launch → GrayForce: turn off \"Manage automatically\". In the window that opens, turn on all three switches: \"Auto-launch\", \"Secondary launch\" and \"Run in background\", then tap OK.\n\n2. Open recent apps and swipe the GrayForce card down to lock it, so clearing recent apps doesn\'t close GrayForce.</string>
+    <string name="background_work_steps_xiaomi">1. Settings → Apps → Manage apps → GrayForce: turn on \"Autostart\".\n\n2. On the same screen, open \"Battery saver\" and choose \"No restrictions\".\n\n3. Open recent apps, press and hold the GrayForce card and tap the lock icon, so clearing recent apps doesn\'t close GrayForce.</string>
+    <string name="background_work_steps_samsung">1. Settings → Apps → GrayForce → Battery: choose \"Unrestricted\".\n\n2. Settings → Battery and device care → Battery → Background usage limits: make sure GrayForce isn\'t in \"Sleeping apps\" or \"Deep sleeping apps\", and add it to \"Never sleeping apps\".</string>
+    <string name="background_work_steps_oppo">1. Settings → Apps → App management → GrayForce → Battery usage: turn on \"Allow background activity\" and \"Allow auto launch\".\n\n2. Open recent apps, open the menu of the GrayForce card and tap \"Lock\", so clearing recent apps doesn\'t close GrayForce.</string>
+    <string name="background_work_steps_vivo">1. Settings → Battery → Background power consumption management → GrayForce: choose \"Allow\".\n\n2. Settings → Apps → Autostart (on some phones i Manager → App manager → Autostart manager): turn on GrayForce.\n\n3. Open recent apps and lock the GrayForce card, so clearing recent apps doesn\'t close GrayForce.</string>
+    <string name="background_work_steps_other">Your phone doesn\'t need extra settings: the checks above are enough. If its system has its own autostart or app launch manager, allow GrayForce there too.</string>
 </resources>

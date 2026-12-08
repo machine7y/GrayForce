@@ -21,4 +21,34 @@
     <string name="instructions_done_body">Вернитесь в GrayForce: вместо этого текста появятся настройки.\n\nТеперь можно выключить отладку по USB и режим разработчика, а скачанные файлы удалить с компьютера. Приложение продолжит работать. При выключении режима разработчика серый режим один раз выключится — просто включите его снова в GrayForce.\n\nПри обновлении приложения разрешение сохраняется. Если удалить приложение и установить его заново, настройку нужно повторить.</string>
     <string name="instructions_problems_title">Что-то не получилось?</string>
     <string name="instructions_problems_body">• Телефона нет в списке или написано «unauthorized»: разблокируйте телефон, переподключите кабель и найдите на телефоне окно «Разрешить отладку по USB?». Попробуйте другой кабель или USB-порт: некоторые кабели умеют только заряжать.\n\n• Windows не видит телефон Samsung: установите Samsung USB Driver с сайта Samsung.\n\n• «adb не является внутренней или внешней командой» или «command not found»: чёрное окно или Терминал открыты не в папке с adb. Повторите шаг, в котором вы их открывали.\n\n• «SecurityException» или «GRANT_RUNTIME_PERMISSIONS»: вашему телефону нужна дополнительная настройка из шага 1, пункт 3. Включите её и выполните команду снова.</string>
+
+    <string name="back">Назад</string>
+    <string name="settings_background_work_info">Работа в фоне</string>
+
+    <string name="background_work_title">Работа в фоне</string>
+    <string name="background_work_intro">Чтобы экономить батарею, Android и некоторые производители телефонов останавливают приложения в фоне. Тогда таймер не сможет включить серый режим вовремя: это произойдёт, только когда вы откроете шторку уведомлений или GrayForce. Проверьте настройки ниже, чтобы таймер срабатывал вовремя.</string>
+    <string name="background_work_open_settings">Открыть настройки</string>
+    <string name="background_work_open_app_info">Открыть сведения о приложении</string>
+    <string name="background_work_exact_alarms_title">Будильники и напоминания</string>
+    <string name="background_work_exact_alarms_passed">Разрешено. Таймер срабатывает в выбранное время.</string>
+    <string name="background_work_exact_alarms_failed">Не разрешено. Android может включить серый режим намного позже выбранного времени. Разрешите GrayForce «Будильники и напоминания».</string>
+    <string name="background_work_background_activity_title">Фоновая активность</string>
+    <string name="background_work_background_activity_passed">Не ограничена.</string>
+    <string name="background_work_background_activity_failed">Ограничена. Android не даёт таймеру сработать, пока GrayForce в фоне. В сведениях о приложении откройте «Батарея» и выберите «Без ограничений» или снимите ограничение.</string>
+    <string name="background_work_battery_optimization_title">Оптимизация батареи</string>
+    <string name="background_work_battery_optimization_passed">Выключена для GrayForce.</string>
+    <string name="background_work_battery_optimization_failed">Включена. Телефон может остановить GrayForce ради экономии батареи. В списке переключитесь на все приложения, найдите GrayForce и выберите «Не оптимизировать» или «Разрешить».</string>
+    <string name="background_work_vendor_names_note">Названия пунктов меню отличаются на разных телефонах и версиях системы. Если не нашли пункт, воспользуйтесь поиском в настройках.</string>
+    <string name="background_work_title_huawei">Телефоны Huawei и Honor</string>
+    <string name="background_work_title_xiaomi">Телефоны Xiaomi, Redmi и POCO</string>
+    <string name="background_work_title_samsung">Телефоны Samsung</string>
+    <string name="background_work_title_oppo">Телефоны OPPO, realme и OnePlus</string>
+    <string name="background_work_title_vivo">Телефоны vivo и iQOO</string>
+    <string name="background_work_title_other">Другие телефоны</string>
+    <string name="background_work_steps_huawei">1. Настройки → Батарея → Запуск приложений → GrayForce: выключите «Автоматическое управление». В открывшемся окне включите все три переключателя: «Автозапуск», «Косвенный запуск» и «Работа в фоне», затем нажмите «ОК».\n\n2. Откройте недавние приложения и потяните карточку GrayForce вниз, чтобы закрепить её: тогда очистка недавних приложений не закроет GrayForce.</string>
+    <string name="background_work_steps_xiaomi">1. Настройки → Приложения → Все приложения → GrayForce: включите «Автозапуск».\n\n2. На том же экране откройте «Контроль активности» и выберите «Нет ограничений».\n\n3. Откройте недавние приложения, нажмите и удерживайте карточку GrayForce и нажмите на значок замка: тогда очистка недавних приложений не закроет GrayForce.</string>
+    <string name="background_work_steps_samsung">1. Настройки → Приложения → GrayForce → Батарея: выберите «Неограниченно».\n\n2. Настройки → Обслуживание устройства и батарея → Батарея → Ограничения фонового использования: проверьте, что GrayForce нет в списках «Спящие приложения» и «Приложения в глубоком сне», и добавьте его в «Приложения, которые никогда не переходят в спящий режим».</string>
+    <string name="background_work_steps_oppo">1. Настройки → Приложения → Управление приложениями → GrayForce → Использование батареи: включите «Разрешить фоновую активность» и «Разрешить автозапуск».\n\n2. Откройте недавние приложения, откройте меню карточки GrayForce и нажмите «Закрепить»: тогда очистка недавних приложений не закроет GrayForce.</string>
+    <string name="background_work_steps_vivo">1. Настройки → Батарея → Управление энергопотреблением в фоне → GrayForce: выберите «Разрешить».\n\n2. Настройки → Приложения → Автозапуск (на некоторых телефонах i Manager → Диспетчер приложений → Автозапуск): включите GrayForce.\n\n3. Откройте недавние приложения и закрепите карточку GrayForce: тогда очистка недавних приложений не закроет GrayForce.</string>
+    <string name="background_work_steps_other">Вашему телефону не нужны дополнительные настройки: достаточно проверок выше. Если в системе есть свой менеджер автозапуска или запуска приложений, разрешите в нём GrayForce.</string>
 </resources>
