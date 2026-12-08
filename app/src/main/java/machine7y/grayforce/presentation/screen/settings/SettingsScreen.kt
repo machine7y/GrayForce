@@ -42,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import machine7y.grayforce.R
+import machine7y.grayforce.domain.model.DeviceVendor
 import machine7y.grayforce.presentation.compose.component.AppTopBar
 import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.compose.component.DebouncedIconButton
@@ -269,6 +270,16 @@ private fun Settings(
                         checkedBorderColor = MaterialTheme.appColorScheme.primary,
                     ),
                 )
+                GrayscaleSettingNote(
+                    vendor = state.deviceVendor,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = dimensionResource(R.dimen.grayscale_setting_note_padding_horizontal),
+                            top = dimensionResource(R.dimen.switch_spacing_top),
+                            end = dimensionResource(R.dimen.grayscale_setting_note_padding_horizontal),
+                        ),
+                )
             }
             Spacer(
                 modifier = Modifier
@@ -301,6 +312,7 @@ private fun SettingsScreenPreview() {
             state = SettingsState(
                 hasWriteSecureSettingsPermission = true,
                 canScheduleExactAlarms = false,
+                deviceVendor = DeviceVendor.HUAWEI,
             ),
             onEvent = {},
             onBackgroundWorkInfoClick = {},

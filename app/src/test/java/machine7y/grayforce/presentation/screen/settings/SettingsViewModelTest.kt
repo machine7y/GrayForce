@@ -9,6 +9,8 @@ import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import machine7y.grayforce.MainDispatcherRule
+import machine7y.grayforce.domain.model.DeviceVendor
+import machine7y.grayforce.domain.repository.BackgroundWorkRepository
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.FakeSettingsRepository
 import machine7y.grayforce.domain.usecase.IsBackgroundWorkAttentionNeededUseCase
@@ -25,14 +27,16 @@ class SettingsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val deviceSettingsRepository = mockk<DeviceSettingsRepository>()
+    private val backgroundWorkRepository = mockk<BackgroundWorkRepository>()
     private val switchGrayscaleUseCase = mockk<SwitchGrayscaleUseCase>()
     private val scheduleGrayscaleAlarmIfNeededUseCase = mockk<ScheduleGrayscaleAlarmIfNeededUseCase>()
     private val restoreGrayscaleAlarmUseCase = mockk<RestoreGrayscaleAlarmUseCase>()
     private val isBackgroundWorkAttentionNeededUseCase = mockk<IsBackgroundWorkAttentionNeededUseCase>()
 
     @Test
-    fun `init shows device flags and stored settings`() = runTest {
+    fun `init shows device flags, vendor and stored settings`() = runTest {
         stubDeviceFlags(hasWriteSecureSettingsPermission = true, canScheduleExactAlarms = false)
+        every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.XIAOMI
         val settingsRepository = FakeSettingsRepository(delay = 120, isGrayForceEnabled = true)
 
         val viewModel = createSettingsViewModel(settingsRepository)
@@ -41,6 +45,7 @@ class SettingsViewModelTest {
             SettingsState(
                 hasWriteSecureSettingsPermission = true,
                 canScheduleExactAlarms = false,
+                deviceVendor = DeviceVendor.XIAOMI,
                 isGrayForceEnabled = true,
                 delaySliderValue = 47f,
             ),
@@ -72,6 +77,7 @@ class SettingsViewModelTest {
     fun `resumed refreshes device flags`() = runTest {
         every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returnsMany listOf(false, true)
         every { deviceSettingsRepository.canScheduleExactAlarms() } returnsMany listOf(false, true)
+        every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.OTHER
         stubResumeUseCases()
         val viewModel = createSettingsViewModel()
 
@@ -213,6 +219,7 @@ class SettingsViewModelTest {
     ) {
         every { deviceSettingsRepository.hasWriteSecureSettingsPermission() } returns hasWriteSecureSettingsPermission
         every { deviceSettingsRepository.canScheduleExactAlarms() } returns canScheduleExactAlarms
+        every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.OTHER
     }
 
     private fun createSettingsViewModel(
@@ -224,5 +231,6 @@ class SettingsViewModelTest {
         scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
         restoreGrayscaleAlarmUseCase = restoreGrayscaleAlarmUseCase,
         isBackgroundWorkAttentionNeededUseCase = isBackgroundWorkAttentionNeededUseCase,
+        backgroundWorkRepository = backgroundWorkRepository,
     )
 }

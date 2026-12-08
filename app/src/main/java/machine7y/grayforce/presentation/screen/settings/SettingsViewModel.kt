@@ -1,6 +1,7 @@
 package machine7y.grayforce.presentation.screen.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
+import machine7y.grayforce.domain.repository.BackgroundWorkRepository
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
 import machine7y.grayforce.domain.usecase.IsBackgroundWorkAttentionNeededUseCase
@@ -21,10 +22,12 @@ class SettingsViewModel @Inject constructor(
     private val scheduleGrayscaleAlarmIfNeededUseCase: ScheduleGrayscaleAlarmIfNeededUseCase,
     private val restoreGrayscaleAlarmUseCase: RestoreGrayscaleAlarmUseCase,
     private val isBackgroundWorkAttentionNeededUseCase: IsBackgroundWorkAttentionNeededUseCase,
+    backgroundWorkRepository: BackgroundWorkRepository,
 ) : BaseViewModel<SettingsState, SettingsInternalState, SettingsEvent, SettingsLabel>(
     initialState = SettingsState(
         hasWriteSecureSettingsPermission = deviceSettingsRepository.hasWriteSecureSettingsPermission(),
         canScheduleExactAlarms = deviceSettingsRepository.canScheduleExactAlarms(),
+        deviceVendor = backgroundWorkRepository.deviceVendor(),
     ),
     initialInternalState = SettingsInternalState,
 ) {

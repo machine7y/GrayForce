@@ -3,6 +3,7 @@
     <dimen name="background_work_item_spacing">20dp</dimen>
     <dimen name="content_padding_horizontal">20dp</dimen>
     <dimen name="content_padding_vertical">20dp</dimen>
+    <dimen name="grayscale_setting_note_padding_horizontal">16dp</dimen>
     <dimen name="round_icon_button_size_small">26dp</dimen>
     <dimen name="scrollable_text_padding_vertical">12dp</dimen>
     <dimen name="section_title_padding_horizontal">8dp</dimen>

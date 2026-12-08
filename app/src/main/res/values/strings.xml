@@ -7,6 +7,13 @@
     <string name="duration_hours">%1$dh</string>
     <string name="settings_exact_alarm_warning">The timer needs permission to set alarms and reminders. Without it, Android may switch to grayscale much later than you chose.</string>
     <string name="settings_exact_alarm_allow">Allow</string>
+    <string name="settings_grayscale_setting_note">GrayForce turns grayscale on with the phone\'s own setting:\n%1$s\n\nThe same setting is also in Developer options → Simulate color space.</string>
+    <string name="settings_grayscale_setting_path_huawei">Settings → Accessibility features → Accessibility → Color correction</string>
+    <string name="settings_grayscale_setting_path_xiaomi">Settings → Additional settings → Accessibility → Vision → Color correction</string>
+    <string name="settings_grayscale_setting_path_samsung">Settings → Accessibility → Visibility enhancements → Color correction</string>
+    <string name="settings_grayscale_setting_path_oppo">Settings → Additional settings → Accessibility → Vision → Color correction</string>
+    <string name="settings_grayscale_setting_path_vivo">Settings → Shortcuts &amp; accessibility → Accessibility → Color correction</string>
+    <string name="settings_grayscale_setting_path_other">Settings → Accessibility → Color and motion → Color correction (on Android 11 and older: Settings → Accessibility → Color correction)</string>
 
     <string name="instructions_intro">GrayForce keeps your screen in grayscale. If you turn colors back on, the app switches to grayscale again after the time you choose.\n\nBefore the first use, the app needs one special permission. Android doesn\'t let you grant it in the phone\'s settings: it\'s given once, from a computer, over a USB cable. No root is needed, and you\'ll need the computer only this one time.</string>
     <string name="instructions_safety_title">Is it safe?</string>
