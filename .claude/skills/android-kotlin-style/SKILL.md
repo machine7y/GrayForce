@@ -1,6 +1,6 @@
 ---
 name: android-kotlin-style
-description: Code style, formatting and naming conventions for Android projects in Kotlin — 120-char line limit, file size limits per file type and how to split large files, Android Studio import order, named arguments and trailing commas, blank-line rules, collection suffixes, UseCase/DataSource suffixes, extensions, delegates instead of lateinit, null-free state, no hardcoded strings, plus resource and drawable naming (svg_/ic_/img_/bg_/sel_/gif_). Use this skill whenever writing, generating, refactoring, splitting or reviewing Kotlin code for Android, and whenever creating or naming any drawable, string, dimen, color or layout resource — apply it even when the user does not explicitly ask about code style.
+description: Code style, formatting and naming conventions for Android projects in Kotlin — 120-char line limit, file size limits per file type and how to split large files, ktlint/detekt-compatible import order, named arguments and trailing commas, blank-line rules, collection suffixes, UseCase/DataSource suffixes, extensions, delegates instead of lateinit, null-free state, no hardcoded strings, plus resource and drawable naming (svg_/ic_/img_/bg_/sel_/gif_). Use this skill whenever writing, generating, refactoring, splitting or reviewing Kotlin code for Android, and whenever creating or naming any drawable, string, dimen, color or layout resource — apply it even when the user does not explicitly ask about code style.
 ---
 
 # Android Kotlin Style
@@ -19,7 +19,8 @@ description: Code style, formatting and naming conventions for Android projects 
 ### Basic parameters
 
 - Maximum line length — **120** characters. This is also the decision point: if a call doesn't fit in 120, it's laid out in a column per the rule below.
-- Imports follow the **Android Studio default layout**, which *Optimize Imports* produces: all imports alphabetically, then `java.*`, `javax.*`, `kotlin.*` (in that order, each sorted alphabetically), then import aliases. `kotlinx.*` stays in the main list. No blank lines between imports.
+- Imports are one list in ASCII alphabetical order by full path, import aliases included. `java.*`, `javax.*`, `kotlin.*` get no separate block. No blank lines between imports. This is the ktlint layout (`ij_kotlin_imports_layout = *` in `.editorconfig`), which *Optimize Imports* in Android Studio follows once that property is set.
+- Formatting is enforced by ktlint with `ktlint_code_style = android_studio` and by detekt. Run `./gradlew ktlintFormat` to fix what ktlint can, then `./gradlew ktlintCheck detekt`. When a rule here conflicts with ktlint, ktlint wins.
 
 ### Call arguments and declaration parameters
 
@@ -220,7 +221,7 @@ Converting a raster icon to a vector renames it `ic_*` → `svg_*` and changes e
 
 Go through the list before handing off the code:
 
-1. No line longer than 120 characters; imports in the Android Studio default layout.
+1. No line longer than 120 characters; imports in one alphabetical list; `ktlintCheck` and `detekt` pass.
 2. Multi-line calls — named arguments + trailing comma.
 3. No partially named calls.
 4. Blank line at the start of a class body and a `companion object`.
