@@ -1,11 +1,11 @@
 package machine7y.grayforce.domain.usecase
 
+import java.time.Clock
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 import machine7y.grayforce.domain.repository.SettingsRepository
 import machine7y.grayforce.domain.scheduler.AlarmScheduler
-import java.time.Clock
-import javax.inject.Inject
 
 private const val MILLIS_IN_ONE_SECOND = 1000L
 

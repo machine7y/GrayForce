@@ -1,10 +1,10 @@
 package machine7y.grayforce.presentation.screen.backgroundwork
 
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import machine7y.grayforce.domain.repository.SettingsRepository
 import machine7y.grayforce.domain.usecase.GetBackgroundWorkStatusUseCase
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
-import javax.inject.Inject
 
 @HiltViewModel
 class BackgroundWorkViewModel @Inject constructor(

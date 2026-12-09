@@ -50,10 +50,7 @@ import machine7y.grayforce.presentation.utils.DelayScale
 import machine7y.grayforce.presentation.utils.toDurationString
 
 @Composable
-fun SettingsScreen(
-    onBackgroundWorkInfoClick: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel(),
-) {
+fun SettingsScreen(onBackgroundWorkInfoClick: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
     OnResumeEffect {
@@ -116,11 +113,7 @@ private fun SettingsScreenContent(
 }
 
 @Composable
-private fun Settings(
-    state: SettingsState,
-    onEvent: (SettingsEvent) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun Settings(state: SettingsState, onEvent: (SettingsEvent) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     BoxWithConstraints(

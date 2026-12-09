@@ -8,13 +8,13 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import machine7y.grayforce.domain.DEFAULT_DELAY
 import machine7y.grayforce.domain.DEFAULT_GRAY_FORCE_ENABLED
 import machine7y.grayforce.domain.repository.SettingsRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 
 private const val STORE_NAME = "settings"
 
@@ -24,9 +24,8 @@ private val alarmTriggerTimeKey = longPreferencesKey("alarm_trigger_time_key")
 private val backgroundWorkInfoViewedKey = booleanPreferencesKey("background_work_info_viewed_key")
 
 @Singleton
-class SettingsRepositoryImpl @Inject constructor(
-    @param:ApplicationContext private val context: Context,
-) : SettingsRepository {
+class SettingsRepositoryImpl @Inject constructor(@param:ApplicationContext private val context: Context) :
+    SettingsRepository {
 
     private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = STORE_NAME)
 

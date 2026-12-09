@@ -32,11 +32,7 @@ import machine7y.grayforce.presentation.utils.openBatteryOptimizationSettings
 import machine7y.grayforce.presentation.utils.openExactAlarmSettings
 
 @Composable
-fun BackgroundWorkCheckItem(
-    check: BackgroundWorkCheck,
-    isPassed: Boolean,
-    modifier: Modifier = Modifier,
-) {
+fun BackgroundWorkCheckItem(check: BackgroundWorkCheck, isPassed: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val content = check.toContent()
 
@@ -93,12 +89,14 @@ private fun BackgroundWorkCheck.toContent(): CheckContent = when (this) {
         // The check fails only on Android 12+, the version check is for lint.
         openSettings = { context -> if (OsVersion.atLeastS()) context.openExactAlarmSettings() },
     )
+
     BackgroundWorkCheck.BACKGROUND_ACTIVITY -> CheckContent(
         titleRes = R.string.background_work_background_activity_title,
         passedRes = R.string.background_work_background_activity_passed,
         failedRes = R.string.background_work_background_activity_failed,
         openSettings = { context -> context.openAppDetailsSettings() },
     )
+
     BackgroundWorkCheck.BATTERY_OPTIMIZATION -> CheckContent(
         titleRes = R.string.background_work_battery_optimization_title,
         passedRes = R.string.background_work_battery_optimization_passed,

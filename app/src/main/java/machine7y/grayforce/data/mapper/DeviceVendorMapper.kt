@@ -1,7 +1,7 @@
 package machine7y.grayforce.data.mapper
 
-import machine7y.grayforce.domain.model.DeviceVendor
 import java.util.Locale
+import machine7y.grayforce.domain.model.DeviceVendor
 
 object DeviceVendorMapper {
 

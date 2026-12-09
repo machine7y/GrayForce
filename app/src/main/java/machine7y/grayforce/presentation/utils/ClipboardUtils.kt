@@ -10,8 +10,10 @@ suspend fun Clipboard.copyToClipboard(text: String) {
     setClipEntry(
         ClipEntry(
             ClipData.newPlainText(
-                /* label = */ LABEL,
-                /* text = */ text,
+                /* label = */
+                LABEL,
+                /* text = */
+                text,
             ),
         ),
     )

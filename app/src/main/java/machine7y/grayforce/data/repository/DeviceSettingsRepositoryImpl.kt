@@ -7,6 +7,8 @@ import android.database.ContentObserver
 import android.provider.Settings
 import androidx.core.content.PermissionChecker
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -14,20 +16,19 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import machine7y.grayforce.core.utils.OsVersion
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
-class DeviceSettingsRepositoryImpl @Inject constructor(
-    @param:ApplicationContext private val context: Context,
-) : DeviceSettingsRepository {
+class DeviceSettingsRepositoryImpl @Inject constructor(@param:ApplicationContext private val context: Context) :
+    DeviceSettingsRepository {
 
     private val contentResolver
         get() = context.contentResolver
 
     override fun hasWriteSecureSettingsPermission(): Boolean = PermissionChecker.checkSelfPermission(
-        /* context = */ context,
-        /* permission = */ Manifest.permission.WRITE_SECURE_SETTINGS,
+        /* context = */
+        context,
+        /* permission = */
+        Manifest.permission.WRITE_SECURE_SETTINGS,
     ) == PermissionChecker.PERMISSION_GRANTED
 
     override fun canScheduleExactAlarms(): Boolean =
@@ -53,7 +54,7 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
 
     override fun grayscaleEnabledFlow(): Flow<Boolean> = callbackFlow {
         // No handler: onChange arrives on a binder thread, trySend is thread-safe.
-        val observer = object : ContentObserver(/* handler = */ null) {
+        val observer = object : ContentObserver(null) {
 
             override fun onChange(selfChange: Boolean) {
                 trySend(isGrayscaleEnabled())
@@ -61,9 +62,12 @@ class DeviceSettingsRepositoryImpl @Inject constructor(
         }
         GRAYSCALE_SETTING_NAME_LIST.forEach { name ->
             contentResolver.registerContentObserver(
-                /* uri = */ Settings.Secure.getUriFor(name),
-                /* notifyForDescendants = */ false,
-                /* observer = */ observer,
+                /* uri = */
+                Settings.Secure.getUriFor(name),
+                /* notifyForDescendants = */
+                false,
+                /* observer = */
+                observer,
             )
         }
         // Read after registering, so a change between the read and the registration isn't lost.

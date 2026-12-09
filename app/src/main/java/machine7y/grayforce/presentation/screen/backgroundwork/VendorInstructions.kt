@@ -19,10 +19,7 @@ import machine7y.grayforce.presentation.theme.Theme
 import machine7y.grayforce.presentation.utils.openAppDetailsSettings
 
 @Composable
-fun VendorInstructions(
-    vendor: DeviceVendor,
-    modifier: Modifier = Modifier,
-) {
+fun VendorInstructions(vendor: DeviceVendor, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val content = vendor.toContent()
 
@@ -59,32 +56,34 @@ fun VendorInstructions(
     }
 }
 
-private class VendorContent(
-    @param:StringRes val titleRes: Int,
-    @param:StringRes val stepsRes: Int,
-)
+private class VendorContent(@param:StringRes val titleRes: Int, @param:StringRes val stepsRes: Int)
 
 private fun DeviceVendor.toContent(): VendorContent = when (this) {
     DeviceVendor.HUAWEI -> VendorContent(
         titleRes = R.string.background_work_title_huawei,
         stepsRes = R.string.background_work_steps_huawei,
     )
+
     DeviceVendor.XIAOMI -> VendorContent(
         titleRes = R.string.background_work_title_xiaomi,
         stepsRes = R.string.background_work_steps_xiaomi,
     )
+
     DeviceVendor.SAMSUNG -> VendorContent(
         titleRes = R.string.background_work_title_samsung,
         stepsRes = R.string.background_work_steps_samsung,
     )
+
     DeviceVendor.OPPO -> VendorContent(
         titleRes = R.string.background_work_title_oppo,
         stepsRes = R.string.background_work_steps_oppo,
     )
+
     DeviceVendor.VIVO -> VendorContent(
         titleRes = R.string.background_work_title_vivo,
         stepsRes = R.string.background_work_steps_vivo,
     )
+
     DeviceVendor.OTHER -> VendorContent(
         titleRes = R.string.background_work_title_other,
         stepsRes = R.string.background_work_steps_other,

@@ -1,9 +1,9 @@
 package machine7y.grayforce.domain.usecase
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 import machine7y.grayforce.domain.repository.SettingsRepository
-import javax.inject.Inject
 
 class IsBackgroundWorkAttentionNeededUseCase @Inject constructor(
     private val getBackgroundWorkStatusUseCase: GetBackgroundWorkStatusUseCase,

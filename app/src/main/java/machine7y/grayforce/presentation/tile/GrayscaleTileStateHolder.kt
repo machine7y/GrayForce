@@ -1,5 +1,7 @@
 package machine7y.grayforce.presentation.tile
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.TimeoutCancellationException
@@ -13,8 +15,6 @@ import kotlinx.coroutines.sync.Mutex
 import machine7y.grayforce.core.di.ApplicationScope
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * State of the quick settings tile. A tap shows the target state at once, because the switch itself is slow. When the

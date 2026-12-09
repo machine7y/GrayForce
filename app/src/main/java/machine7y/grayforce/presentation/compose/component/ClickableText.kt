@@ -84,15 +84,9 @@ fun ClickableText(
     )
 }
 
-private data class ClickablePart(
-    val text: String,
-    val annotation: LinkAnnotation,
-)
+private data class ClickablePart(val text: String, val annotation: LinkAnnotation)
 
-private data class ClickableRange(
-    val range: IntRange,
-    val annotation: LinkAnnotation,
-)
+private data class ClickableRange(val range: IntRange, val annotation: LinkAnnotation)
 
 /**
  * Longer parts win on overlap: otherwise "./adb devices" inside "sudo ./adb devices"

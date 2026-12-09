@@ -30,10 +30,7 @@ import machine7y.grayforce.presentation.compose.effect.OnResumeEffect
 import machine7y.grayforce.presentation.theme.Theme
 
 @Composable
-fun BackgroundWorkScreen(
-    onBackClick: () -> Unit,
-    viewModel: BackgroundWorkViewModel = hiltViewModel(),
-) {
+fun BackgroundWorkScreen(onBackClick: () -> Unit, viewModel: BackgroundWorkViewModel = hiltViewModel()) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
     OnResumeEffect {
@@ -46,10 +43,7 @@ fun BackgroundWorkScreen(
 }
 
 @Composable
-private fun BackgroundWorkScreenContent(
-    state: BackgroundWorkState,
-    onBackClick: () -> Unit,
-) {
+private fun BackgroundWorkScreenContent(state: BackgroundWorkState, onBackClick: () -> Unit) {
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),

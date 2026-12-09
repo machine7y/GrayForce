@@ -15,11 +15,7 @@ import machine7y.grayforce.R
 import machine7y.grayforce.presentation.theme.Theme
 
 @Composable
-fun BackgroundWorkInfoButton(
-    isAttentionNeeded: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun BackgroundWorkInfoButton(isAttentionNeeded: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(
         onClick = onClick,
         modifier = modifier,

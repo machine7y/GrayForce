@@ -215,15 +215,14 @@ class SettingsViewModelTest {
         every { backgroundWorkRepository.deviceVendor() } returns DeviceVendor.OTHER
     }
 
-    private fun createSettingsViewModel(
-        settingsRepository: FakeSettingsRepository = FakeSettingsRepository(),
-    ) = SettingsViewModel(
-        deviceSettingsRepository = deviceSettingsRepository,
-        settingsRepository = settingsRepository,
-        switchGrayscaleUseCase = switchGrayscaleUseCase,
-        scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
-        restoreGrayscaleAlarmUseCase = restoreGrayscaleAlarmUseCase,
-        isBackgroundWorkAttentionNeededUseCase = isBackgroundWorkAttentionNeededUseCase,
-        backgroundWorkRepository = backgroundWorkRepository,
-    )
+    private fun createSettingsViewModel(settingsRepository: FakeSettingsRepository = FakeSettingsRepository()) =
+        SettingsViewModel(
+            deviceSettingsRepository = deviceSettingsRepository,
+            settingsRepository = settingsRepository,
+            switchGrayscaleUseCase = switchGrayscaleUseCase,
+            scheduleGrayscaleAlarmIfNeededUseCase = scheduleGrayscaleAlarmIfNeededUseCase,
+            restoreGrayscaleAlarmUseCase = restoreGrayscaleAlarmUseCase,
+            isBackgroundWorkAttentionNeededUseCase = isBackgroundWorkAttentionNeededUseCase,
+            backgroundWorkRepository = backgroundWorkRepository,
+        )
 }

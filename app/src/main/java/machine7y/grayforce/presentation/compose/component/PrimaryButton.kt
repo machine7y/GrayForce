@@ -11,11 +11,7 @@ import machine7y.grayforce.presentation.theme.Theme
 import machine7y.grayforce.presentation.theme.appColorScheme
 
 @Composable
-fun PrimaryButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(

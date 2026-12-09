@@ -37,8 +37,5 @@ object DelayScale {
     /** Nearest position for [seconds]; values outside the scale are clamped to its ends. */
     fun toIndex(seconds: Int): Int = secondsList.indices.minBy { index -> abs(secondsList[index] - seconds) }
 
-    private class Segment(
-        val endSeconds: Int,
-        val stepSeconds: Int,
-    )
+    private class Segment(val endSeconds: Int, val stepSeconds: Int)
 }

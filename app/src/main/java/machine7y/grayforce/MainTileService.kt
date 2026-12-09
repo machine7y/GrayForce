@@ -3,6 +3,7 @@ package machine7y.grayforce
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -13,17 +14,19 @@ import machine7y.grayforce.core.di.ApplicationScope
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.usecase.RestoreGrayscaleAlarmUseCase
 import machine7y.grayforce.presentation.tile.GrayscaleTileStateHolder
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainTileService : TileService() {
 
     @Inject
     lateinit var deviceSettingsRepository: DeviceSettingsRepository
+
     @Inject
     lateinit var grayscaleTileStateHolder: GrayscaleTileStateHolder
+
     @Inject
     lateinit var restoreGrayscaleAlarmUseCase: RestoreGrayscaleAlarmUseCase
+
     @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope

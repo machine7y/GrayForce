@@ -53,10 +53,9 @@ class BackgroundWorkViewModelTest {
         )
     }
 
-    private fun createBackgroundWorkViewModel(
-        settingsRepository: FakeSettingsRepository = FakeSettingsRepository(),
-    ) = BackgroundWorkViewModel(
-        getBackgroundWorkStatusUseCase = getBackgroundWorkStatusUseCase,
-        settingsRepository = settingsRepository,
-    )
+    private fun createBackgroundWorkViewModel(settingsRepository: FakeSettingsRepository = FakeSettingsRepository()) =
+        BackgroundWorkViewModel(
+            getBackgroundWorkStatusUseCase = getBackgroundWorkStatusUseCase,
+            settingsRepository = settingsRepository,
+        )
 }

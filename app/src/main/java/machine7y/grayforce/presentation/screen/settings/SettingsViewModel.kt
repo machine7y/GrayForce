@@ -1,6 +1,7 @@
 package machine7y.grayforce.presentation.screen.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import machine7y.grayforce.domain.repository.BackgroundWorkRepository
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
@@ -10,7 +11,6 @@ import machine7y.grayforce.domain.usecase.ScheduleGrayscaleAlarmIfNeededUseCase
 import machine7y.grayforce.domain.usecase.SwitchGrayscaleUseCase
 import machine7y.grayforce.presentation.base.mvvm.BaseViewModel
 import machine7y.grayforce.presentation.utils.DelayScale
-import javax.inject.Inject
 
 private const val DELAY_BUTTON_STEP = 1f
 

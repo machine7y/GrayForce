@@ -5,15 +5,14 @@ import android.content.Context
 import android.os.Build
 import android.os.PowerManager
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import machine7y.grayforce.core.utils.OsVersion
 import machine7y.grayforce.data.mapper.DeviceVendorMapper
 import machine7y.grayforce.domain.model.DeviceVendor
 import machine7y.grayforce.domain.repository.BackgroundWorkRepository
-import javax.inject.Inject
 
-class BackgroundWorkRepositoryImpl @Inject constructor(
-    @param:ApplicationContext private val context: Context,
-) : BackgroundWorkRepository {
+class BackgroundWorkRepositoryImpl @Inject constructor(@param:ApplicationContext private val context: Context) :
+    BackgroundWorkRepository {
 
     override fun deviceVendor(): DeviceVendor = DeviceVendorMapper.map(Build.MANUFACTURER)
 

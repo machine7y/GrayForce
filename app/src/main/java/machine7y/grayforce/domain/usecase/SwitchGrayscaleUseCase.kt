@@ -1,11 +1,11 @@
 package machine7y.grayforce.domain.usecase
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
 import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
 import machine7y.grayforce.domain.repository.SettingsRepository
-import javax.inject.Inject
 
 private const val SWITCH_TIMEOUT_MILLIS = 3_000L
 

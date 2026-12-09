@@ -1,11 +1,11 @@
 package machine7y.grayforce.presentation.screen.settings
 
+import kotlin.math.roundToInt
 import machine7y.grayforce.domain.DEFAULT_DELAY
 import machine7y.grayforce.domain.DEFAULT_GRAY_FORCE_ENABLED
 import machine7y.grayforce.domain.model.DeviceVendor
 import machine7y.grayforce.presentation.base.mvvm.BaseState
 import machine7y.grayforce.presentation.utils.DelayScale
-import kotlin.math.roundToInt
 
 data class SettingsState(
     val canScheduleExactAlarms: Boolean,

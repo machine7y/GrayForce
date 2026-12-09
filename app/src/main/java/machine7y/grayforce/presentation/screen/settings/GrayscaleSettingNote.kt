@@ -14,10 +14,7 @@ import machine7y.grayforce.presentation.theme.Theme
 
 /** Grayscale is a phone setting, so it outlives the app: tells where the user can find it without GrayForce. */
 @Composable
-fun GrayscaleSettingNote(
-    vendor: DeviceVendor,
-    modifier: Modifier = Modifier,
-) {
+fun GrayscaleSettingNote(vendor: DeviceVendor, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.settings_grayscale_setting_note, stringResource(vendor.settingPathRes())),
         style = MaterialTheme.typography.bodyMedium,

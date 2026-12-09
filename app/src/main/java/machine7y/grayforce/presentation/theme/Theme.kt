@@ -51,10 +51,7 @@ val MaterialTheme.appColorScheme: AppColors
     get() = LocalAppColors.current
 
 @Composable
-fun Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit,
-) {
+fun Theme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val materialColors = if (darkTheme) {
         DarkColors
     } else {
@@ -92,9 +89,4 @@ fun darkAppColors(): AppColors = AppColors(
     disabled = Color.DarkGray,
 )
 
-data class AppColors(
-    val primary: Color,
-    val secondary: Color,
-    val shadow: Color,
-    val disabled: Color,
-)
+data class AppColors(val primary: Color, val secondary: Color, val shadow: Color, val disabled: Color)

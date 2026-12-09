@@ -22,10 +22,7 @@ import machine7y.grayforce.presentation.compose.component.ClickableText
 import machine7y.grayforce.presentation.theme.Theme
 
 @Composable
-fun InstallationInstructions(
-    onCommandClicked: suspend (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun InstallationInstructions(onCommandClicked: suspend (String) -> Unit, modifier: Modifier = Modifier) {
     var selectedDesktopOs by rememberSaveable { mutableStateOf(DesktopOs.WINDOWS) }
     val githubLink = stringResource(R.string.github_link)
 
@@ -98,10 +95,7 @@ private fun InstructionsTitle(@StringRes textRes: Int) {
 }
 
 @Composable
-private fun DesktopOsInstructions(
-    desktopOs: DesktopOs,
-    onCommandClicked: suspend (String) -> Unit,
-) {
+private fun DesktopOsInstructions(desktopOs: DesktopOs, onCommandClicked: suspend (String) -> Unit) {
     val pageLink = stringResource(R.string.platform_tools_page_link)
     val downloadLink = stringResource(desktopOs.downloadLinkRes)
     val commandList = desktopOs.commandResList.map { commandRes -> stringResource(commandRes) }

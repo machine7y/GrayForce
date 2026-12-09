@@ -1,11 +1,11 @@
 package machine7y.grayforce.domain.usecase
 
+import javax.inject.Inject
 import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 import machine7y.grayforce.domain.model.BackgroundWorkCheck
 import machine7y.grayforce.domain.model.BackgroundWorkStatus
 import machine7y.grayforce.domain.repository.BackgroundWorkRepository
 import machine7y.grayforce.domain.repository.DeviceSettingsRepository
-import javax.inject.Inject
 
 class GetBackgroundWorkStatusUseCase @Inject constructor(
     private val backgroundWorkRepository: BackgroundWorkRepository,

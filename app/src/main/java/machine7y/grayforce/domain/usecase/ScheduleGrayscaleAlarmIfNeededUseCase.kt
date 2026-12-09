@@ -1,7 +1,7 @@
 package machine7y.grayforce.domain.usecase
 
-import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 import javax.inject.Inject
+import machine7y.grayforce.domain.base.usecase.BaseNoParamUseCase
 
 /** Schedules the alarm that turns grayscale back on if grayscale is off and GrayForce is on. */
 class ScheduleGrayscaleAlarmIfNeededUseCase @Inject constructor(
