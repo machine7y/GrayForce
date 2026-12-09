@@ -9,6 +9,11 @@
 .cxx
 local.properties
 
+# Signing: only the debug keystore and its properties are tracked, the release ones never are
+/sign/*
+!/sign/debug.jks
+!/sign/debug.properties
+
 # Claude Code: personal settings and local skill metadata
 .claude/settings.local.json
 .claude/skills/*/metadata.txt

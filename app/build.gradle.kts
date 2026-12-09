@@ -1,3 +1,6 @@
+import com.android.build.api.dsl.SigningConfig
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,6 +20,21 @@ detekt {
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
 }
 
+// Environment variables <NAME>_STORE_FILE etc. (CI) win over sign/<name>.properties (local).
+fun SigningConfig.loadFrom(name: String) {
+    val properties = Properties()
+    val file = rootProject.file("sign/$name.properties")
+    if (file.exists()) file.inputStream().use(properties::load)
+
+    fun value(envSuffix: String, key: String): String? =
+        System.getenv("${name.uppercase()}_$envSuffix") ?: properties.getProperty(key)
+
+    value("STORE_FILE", "storeFile")?.let { storeFile = rootProject.file(it) }
+    storePassword = value("STORE_PASSWORD", "storePassword")
+    keyAlias = value("KEY_ALIAS", "keyAlias")
+    keyPassword = value("KEY_PASSWORD", "keyPassword")
+}
+
 android {
     namespace = "machine7y.grayforce"
     compileSdk {
@@ -33,8 +51,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        getByName("debug") { loadFrom("debug") }
+        create("release") { loadFrom("release") }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
