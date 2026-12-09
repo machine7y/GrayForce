@@ -18,6 +18,9 @@ composeBom = "2026.02.01"
 materialIconsExtended = "1.7.8"
 navigation3 = "1.2.2"
 lifecycleViewmodelNavigation3 = "2.11.0"
+ktlintGradle = "15.0.0"
+ktlint = "2.0.0"
+detekt = "2.0.0-alpha.7"
 
 [libraries]
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
@@ -52,4 +55,6 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 dagger-hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hiltAndroid" }
 devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+ktlint-gradle = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 

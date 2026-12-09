@@ -1,0 +1,24 @@
+# Overrides on top of detekt's default config (buildUponDefaultConfig = true).
+# Formatting is owned by ktlint (.editorconfig), so detekt only checks code smells and complexity.
+
+naming:
+  PackageNaming:
+    # The application package is machine7y.grayforce: its first segment contains a digit.
+    packagePattern: '[a-z][a-z0-9]*(\.[a-z][A-Za-z0-9]*)*'
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  # Composable and test fixtures use literal numbers in layout and previews.
+  MagicNumber:
+    ignoreAnnotated:
+      - 'Composable'
+
+complexity:
+  LongParameterList:
+    ignoreAnnotated:
+      - 'Composable'
+  LongMethod:
+    ignoreAnnotated:
+      - 'Composable'
